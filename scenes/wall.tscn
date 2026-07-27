@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d0fe524vdi8xl"]
+
+[ext_resource type="Material" path="res://assets/materials/prototype_light.tres" id="1_4yfkh"]
+
+[node name="Wall" type="CSGBox3D" unique_id=1517460933]
+material_override = ExtResource("1_4yfkh")
+use_collision = true
