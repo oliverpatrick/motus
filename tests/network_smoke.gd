@@ -8,6 +8,7 @@ func run_all() -> int:
 	await _test_transport_falls_back_to_enet()
 	await _test_server_spawn_assigns_peer_authority()
 	await _test_replicated_player_restores_peer_authority()
+	await _test_player_tag_visibility()
 	await _test_connection_ui_exposes_explicit_actions()
 	return _failures
 
@@ -17,13 +18,15 @@ func _test_transport_falls_back_to_enet() -> void:
 	manager.configure_steam(true)
 	_check(manager.get("active_transport") == &"enet", "Steam failure selects ENet")
 	_check(manager.has_signal("transport_changed"), "manager exposes transport_changed")
+	_check(manager.has_signal("lobbies_found"), "manager exposes Steam lobby results")
+	_check(manager.has_method("request_friend_lobbies"), "manager can request friend lobbies")
 	manager.disconnect_session()
 	_check(manager.multiplayer.multiplayer_peer is OfflineMultiplayerPeer, "disconnect restores offline peer")
 	manager.queue_free()
 	await get_tree().process_frame
 
 func _test_server_spawn_assigns_peer_authority() -> void:
-	var packed := load("res://scenes/1-third_person_character.tscn") as PackedScene
+	var packed := load("res://scenes/test_scenes/tech_bench.tscn") as PackedScene
 	_check(packed != null, "third-person game scene loads")
 	if packed == null:
 		return
@@ -52,6 +55,23 @@ func _test_replicated_player_restores_peer_authority() -> void:
 	player.queue_free()
 	await get_tree().process_frame
 
+func _test_player_tag_visibility() -> void:
+	var player := (load("res://scenes/player.tscn") as PackedScene).instantiate()
+	player.name = "42"
+	add_child(player)
+	var label := player.get_node("PlayerTag/Name") as Label3D
+	var network_manager := get_node("/root/NetworkManager")
+	_check(not label.visible, "player tag starts hidden")
+	network_manager.set("active_transport", &"steam")
+	player.call("_apply_player_name", "Remote")
+	_check(label.visible and label.text == "Remote", "remote Steam player shows its name")
+	player.set_multiplayer_authority(multiplayer.get_unique_id())
+	player.call("_apply_player_name", "Local")
+	_check(not label.visible, "local player tag stays hidden")
+	network_manager.set("active_transport", &"enet")
+	player.queue_free()
+	await get_tree().process_frame
+
 func _test_connection_ui_exposes_explicit_actions() -> void:
 	var packed := load("res://scenes/ui/ui_connection.tscn") as PackedScene
 	_check(packed != null, "connection UI scene loads")
@@ -63,6 +83,10 @@ func _test_connection_ui_exposes_explicit_actions() -> void:
 	_check(ui.get_node_or_null("%JoinButton") != null, "connection UI exposes Join")
 	_check(ui.get_node_or_null("%DisconnectButton") != null, "connection UI exposes Disconnect")
 	_check(ui.get_node_or_null("%AddressInput") != null, "connection UI exposes address/lobby input")
+	_check(ui.get_node_or_null("%SteamBrowser") != null, "connection UI exposes Steam browser")
+	_check(ui.get_node_or_null("%LobbyList") != null, "connection UI exposes Steam lobby list")
+	_check(ui.get_node_or_null("%RefreshButton") != null, "connection UI exposes lobby refresh")
+	_check(ui.get_node_or_null("%CopyLobbyButton") != null, "connection UI exposes lobby ID copy")
 	ui.queue_free()
 	await get_tree().process_frame
 

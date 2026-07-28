@@ -5,16 +5,21 @@ signal status_changed(status: String)
 signal session_started
 signal session_ended
 signal connection_failed(message: String)
+signal lobbies_found(lobbies: Array[Dictionary])
 
 const DEFAULT_PORT := 9999
 const MAX_CLIENTS := 8
 const STEAM_TEST_APP_ID := 480
+const STEAM_LOBBY_KEY := "motus_project"
+const STEAM_LOBBY_VALUE := "motus"
+const STEAM_JOIN_TIMEOUT := 10.0
 
 var use_steam := false
 var active_transport: StringName = &"enet"
 var current_lobby_id := 0
 var _enet_peer: ENetMultiplayerPeer
 var _steam_peer: MultiplayerPeer
+var _pending_lobby_id := 0
 
 func _ready() -> void:
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
@@ -22,7 +27,11 @@ func _ready() -> void:
 	multiplayer.server_disconnected.connect(_on_server_disconnected)
 	configure_steam(true)
 
-func host(address: String = "", port: int = DEFAULT_PORT) -> Error:
+func _process(_delta: float) -> void:
+	if use_steam:
+		Steam.run_callbacks()
+
+func host(_address: String = "", port: int = DEFAULT_PORT) -> Error:
 	disconnect_session()
 	if use_steam:
 		return _host_steam()
@@ -52,6 +61,7 @@ func join(address: String = "127.0.0.1", port: int = DEFAULT_PORT) -> Error:
 	return OK
 
 func disconnect_session() -> void:
+	_pending_lobby_id = 0
 	if multiplayer.multiplayer_peer != null:
 		multiplayer.multiplayer_peer.close()
 		multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
@@ -78,7 +88,7 @@ func configure_steam(enabled: bool) -> bool:
 		use_steam = false
 		_set_transport(&"enet")
 		return false
-	var initialized: bool = Steam.steamInit(STEAM_TEST_APP_ID, true)
+	var initialized: bool = Steam.steamInit(STEAM_TEST_APP_ID, false)
 	if not initialized:
 		_fail("Steam failed to initialize; using ENet instead")
 		use_steam = false
@@ -104,9 +114,21 @@ func join_steam(lobby_id: int) -> Error:
 		_fail("Enter a valid Steam lobby ID")
 		return ERR_INVALID_PARAMETER
 	_connect_steam_signal(&"lobby_joined", _on_steam_lobby_joined)
+	_pending_lobby_id = lobby_id
 	Steam.joinLobby(lobby_id)
 	status_changed.emit("Joining Steam lobby %d..." % lobby_id)
+	get_tree().create_timer(STEAM_JOIN_TIMEOUT).timeout.connect(_on_steam_join_timeout.bind(lobby_id))
 	return OK
+
+func request_friend_lobbies() -> void:
+	if not use_steam:
+		lobbies_found.emit([])
+		return
+	_connect_steam_signal(&"lobby_match_list", _on_steam_lobby_match_list)
+	Steam.addRequestLobbyListStringFilter(STEAM_LOBBY_KEY, STEAM_LOBBY_VALUE, Steam.LOBBY_COMPARISON_EQUAL)
+	Steam.addRequestLobbyListDistanceFilter(Steam.LOBBY_DISTANCE_FILTER_WORLDWIDE)
+	Steam.requestLobbyList()
+	status_changed.emit("Finding friends' lobbies...")
 
 func _host_steam() -> Error:
 	if _steam_peer == null and not configure_steam(true):
@@ -126,19 +148,49 @@ func _on_steam_lobby_created(result: int, lobby_id: int) -> void:
 		_fail("Steam lobby creation failed (%d)" % result)
 		return
 	current_lobby_id = lobby_id
-	_steam_peer.create_host()
+	Steam.setLobbyData(lobby_id, STEAM_LOBBY_KEY, STEAM_LOBBY_VALUE)
+	_steam_peer = ClassDB.instantiate("SteamMultiplayerPeer") as MultiplayerPeer
+	var error: Error = _steam_peer.call("create_host")
+	if error != OK:
+		_fail("Could not host through Steam: %s" % error_string(error))
+		disconnect_session()
+		return
 	multiplayer.multiplayer_peer = _steam_peer
 	status_changed.emit("Steam lobby %d" % lobby_id)
 	session_started.emit()
 
 func _on_steam_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: int) -> void:
+	_pending_lobby_id = 0
 	if response != Steam.CHAT_ROOM_ENTER_RESPONSE_SUCCESS:
 		_fail("Steam lobby join failed (%d)" % response)
 		return
 	current_lobby_id = lobby_id
-	_steam_peer.create_client(Steam.getLobbyOwner(lobby_id))
+	_steam_peer = ClassDB.instantiate("SteamMultiplayerPeer") as MultiplayerPeer
+	var error: Error = _steam_peer.call("create_client", Steam.getLobbyOwner(lobby_id))
+	if error != OK:
+		_fail("Could not connect through Steam: %s" % error_string(error))
+		disconnect_session()
+		return
 	multiplayer.multiplayer_peer = _steam_peer
 	status_changed.emit("Connecting through Steam...")
+
+func _on_steam_lobby_match_list(lobby_ids: Array) -> void:
+	var lobbies: Array[Dictionary] = []
+	for lobby_id: int in lobby_ids:
+		var owner_id: int = Steam.getLobbyOwner(lobby_id)
+		if Steam.hasFriend(owner_id, Steam.FRIEND_FLAG_IMMEDIATE):
+			lobbies.append({
+				"id": lobby_id,
+				"host": Steam.getFriendPersonaName(owner_id),
+			})
+	lobbies_found.emit(lobbies)
+	status_changed.emit("Found %d friends' lobbies" % lobbies.size())
+
+func _on_steam_join_timeout(lobby_id: int) -> void:
+	if _pending_lobby_id != lobby_id:
+		return
+	disconnect_session()
+	_fail("Steam lobby join timed out")
 
 func _on_connected_to_server() -> void:
 	status_changed.emit("Connected")

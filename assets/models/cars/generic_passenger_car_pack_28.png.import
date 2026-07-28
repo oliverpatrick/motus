@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://6fwk6an6umeh"
 path.s3tc="res://.godot/imported/generic_passenger_car_pack_28.png-8c9702ed5e70e21deae387e95001da18.s3tc.ctex"
+path.etc2="res://.godot/imported/generic_passenger_car_pack_28.png-8c9702ed5e70e21deae387e95001da18.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/cars/generic_passenger_car_pack_28.png"
-dest_files=["res://.godot/imported/generic_passenger_car_pack_28.png-8c9702ed5e70e21deae387e95001da18.s3tc.ctex"]
+dest_files=["res://.godot/imported/generic_passenger_car_pack_28.png-8c9702ed5e70e21deae387e95001da18.s3tc.ctex", "res://.godot/imported/generic_passenger_car_pack_28.png-8c9702ed5e70e21deae387e95001da18.etc2.ctex"]
 
 [params]
 

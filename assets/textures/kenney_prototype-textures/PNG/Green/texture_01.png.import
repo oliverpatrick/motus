@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgn5anv22yl74"
 path.s3tc="res://.godot/imported/texture_01.png-91f091d54ee5a03796205d472fc2fbd3.s3tc.ctex"
+path.etc2="res://.godot/imported/texture_01.png-91f091d54ee5a03796205d472fc2fbd3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/kenney_prototype-textures/PNG/Green/texture_01.png"
-dest_files=["res://.godot/imported/texture_01.png-91f091d54ee5a03796205d472fc2fbd3.s3tc.ctex"]
+dest_files=["res://.godot/imported/texture_01.png-91f091d54ee5a03796205d472fc2fbd3.s3tc.ctex", "res://.godot/imported/texture_01.png-91f091d54ee5a03796205d472fc2fbd3.etc2.ctex"]
 
 [params]
 

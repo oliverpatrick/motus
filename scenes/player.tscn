@@ -37,7 +37,7 @@ stream_0/stream = ExtResource("6_fx4y5")
 stream_1/stream = ExtResource("8_kbdln")
 stream_2/stream = ExtResource("7_fer5m")
 
-[node name="ThirdPersonPlayer" type="CharacterBody3D" unique_id=34742554 node_paths=PackedStringArray("camera", "camera_pivot")]
+[node name="Player" type="CharacterBody3D" unique_id=34742554 node_paths=PackedStringArray("camera", "camera_pivot")]
 floor_max_angle = 1.3089969
 script = ExtResource("1_4oe5l")
 move_speed = 4.2
@@ -92,5 +92,12 @@ volume_db = -10.0
 max_distance = 20.0
 panning_strength = 2.0
 attenuation_filter_cutoff_hz = 10000.0
+
+[node name="PlayerTag" type="Node3D" parent="." unique_id=553954875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Name" type="Label3D" parent="PlayerTag" unique_id=16205848]
+billboard = 1
+text = "DEBUG"
 
 [editable path="Character"]

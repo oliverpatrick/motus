@@ -15,6 +15,7 @@ class_name PlayerController extends CharacterBody3D
 @onready var character: Node3D = $Character
 @onready var animation_tree: AnimationTree = $Character/AnimationTree
 @onready var ground_ray: RayCast3D = $GroundRay
+@onready var player_name_label: Label3D = $PlayerTag/Name
 
 @onready var footstep_sound: AudioStreamPlayer3D = $Sounds/FootstepSound
 @onready var landing_sound: AudioStreamPlayer3D = $Sounds/LandingSound
@@ -22,6 +23,7 @@ class_name PlayerController extends CharacterBody3D
 @onready var state_machine: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
 
 var net_is_grounded: bool
+var steam_name := ""
 
 var _gravity: float = 0.0
 var _last_step: int = -1
@@ -49,14 +51,26 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	_camera_pivot_offset = camera_pivot.position
+	player_name_label.hide()
 
 	if is_multiplayer_authority():
 		SceneContext.local_player = self
 		camera.current = true
+		if NetworkManager.active_transport == &"steam":
+			var game := SceneContext.third_person_game
+			if multiplayer.is_server():
+				game._accept_player_name(multiplayer.get_unique_id(), Steam.getPersonaName())
+			else:
+				game._submit_player_name.rpc_id(1, Steam.getPersonaName())
 	else:
 		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		camera.current = false
 	_network_transform = global_transform
+
+func _apply_player_name(player_name: String) -> void:
+	steam_name = player_name
+	player_name_label.text = player_name
+	player_name_label.visible = NetworkManager.active_transport == &"steam" and not is_multiplayer_authority() and not player_name.is_empty()
 
 func _exit_tree() -> void:
 	if SceneContext.local_player == self:

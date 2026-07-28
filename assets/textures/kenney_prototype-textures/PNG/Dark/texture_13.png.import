@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://mi7blollhurf"
 path.s3tc="res://.godot/imported/texture_13.png-c0bf6bddef0f60a513e89caceb83e0a1.s3tc.ctex"
+path.etc2="res://.godot/imported/texture_13.png-c0bf6bddef0f60a513e89caceb83e0a1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/kenney_prototype-textures/PNG/Dark/texture_13.png"
-dest_files=["res://.godot/imported/texture_13.png-c0bf6bddef0f60a513e89caceb83e0a1.s3tc.ctex"]
+dest_files=["res://.godot/imported/texture_13.png-c0bf6bddef0f60a513e89caceb83e0a1.s3tc.ctex", "res://.godot/imported/texture_13.png-c0bf6bddef0f60a513e89caceb83e0a1.etc2.ctex"]
 
 [params]
 

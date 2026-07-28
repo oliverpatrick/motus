@@ -40,6 +40,7 @@ func _send_existing_players(peer_id: int) -> void:
 		snapshots.append({
 			"peer_id": player.get_multiplayer_authority(),
 			"transform": player.global_transform,
+			"steam_name": player.steam_name,
 		})
 	_sync_existing_players.rpc_id(peer_id, snapshots)
 
@@ -54,6 +55,29 @@ func _sync_existing_players(snapshots: Array[Dictionary]) -> void:
 		player.set_multiplayer_authority(peer_id)
 		player.global_transform = snapshot["transform"]
 		players.add_child(player)
+		player._apply_player_name(snapshot["steam_name"])
+
+@rpc("any_peer", "call_remote", "reliable")
+func _submit_player_name(player_name: String) -> void:
+	var peer_id := multiplayer.get_remote_sender_id()
+	if multiplayer.is_server():
+		_accept_player_name(peer_id, player_name)
+
+func _accept_player_name(peer_id: int, player_name: String) -> void:
+	if not multiplayer.is_server() or NetworkManager.active_transport != &"steam":
+		return
+	var player := players.get_node_or_null(str(peer_id)) as PlayerController
+	if player == null:
+		return
+	var clean_name := player_name.strip_edges().left(64)
+	player._apply_player_name(clean_name)
+	_receive_player_name.rpc(peer_id, clean_name)
+
+@rpc("authority", "call_remote", "reliable")
+func _receive_player_name(peer_id: int, player_name: String) -> void:
+	var player := players.get_node_or_null(str(peer_id)) as PlayerController
+	if player != null:
+		player._apply_player_name(player_name)
 
 @rpc("authority", "call_local", "reliable")
 func _spawn_player(peer_id: int) -> void:

@@ -12,7 +12,7 @@ func _run() -> void:
 		push_error("ENET_PAIR_SMOKE: expected host or client")
 		quit(2)
 		return
-	change_scene_to_file("res://scenes/1-third_person_character.tscn")
+	change_scene_to_file("res://scenes/test_scenes/tech_bench.tscn")
 	await process_frame
 	var manager := root.get_node("NetworkManager")
 	manager.configure_steam(false)
@@ -31,6 +31,11 @@ func _run() -> void:
 		await process_frame
 		var players := current_scene.get_node("Game/Players").get_child_count()
 		if players >= 2:
+			for player in current_scene.get_node("Game/Players").get_children():
+				if player.get_node("PlayerTag/Name").visible:
+					push_error("ENET_PAIR_SMOKE_%s: ENet player tag is visible" % arguments[0].to_upper())
+					quit(1)
+					return
 			if arguments[0] == "client":
 				var local_player := current_scene.get_node_or_null("Game/Players/%d" % current_scene.multiplayer.get_unique_id())
 				if local_player == null or not local_player.is_multiplayer_authority() or not local_player.camera.current:
