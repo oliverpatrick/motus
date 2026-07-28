@@ -124,11 +124,19 @@ func request_friend_lobbies() -> void:
 	if not use_steam:
 		lobbies_found.emit([])
 		return
-	_connect_steam_signal(&"lobby_match_list", _on_steam_lobby_match_list)
-	Steam.addRequestLobbyListStringFilter(STEAM_LOBBY_KEY, STEAM_LOBBY_VALUE, Steam.LOBBY_COMPARISON_EQUAL)
-	Steam.addRequestLobbyListDistanceFilter(Steam.LOBBY_DISTANCE_FILTER_WORLDWIDE)
-	Steam.requestLobbyList()
-	status_changed.emit("Finding friends' lobbies...")
+	var lobbies: Array[Dictionary] = []
+	var flags := Steam.FRIEND_FLAG_IMMEDIATE
+	for index in Steam.getFriendCount(flags):
+		var friend_id: int = Steam.getFriendByIndex(index, flags)
+		var game: Dictionary = Steam.getFriendGamePlayed(friend_id)
+		# ponytail: App ID 480 is shared; validate lobby metadata after getting a real Steam App ID.
+		if game.get("id", 0) == STEAM_TEST_APP_ID and game.get("lobby", 0) != 0:
+			lobbies.append({
+				"id": game["lobby"],
+				"host": Steam.getFriendPersonaName(friend_id),
+			})
+	lobbies_found.emit(lobbies)
+	status_changed.emit("Found %d friends' lobbies" % lobbies.size())
 
 func _host_steam() -> Error:
 	if _steam_peer == null and not configure_steam(true):
@@ -173,18 +181,6 @@ func _on_steam_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, res
 		return
 	multiplayer.multiplayer_peer = _steam_peer
 	status_changed.emit("Connecting through Steam...")
-
-func _on_steam_lobby_match_list(lobby_ids: Array) -> void:
-	var lobbies: Array[Dictionary] = []
-	for lobby_id: int in lobby_ids:
-		var owner_id: int = Steam.getLobbyOwner(lobby_id)
-		if Steam.hasFriend(owner_id, Steam.FRIEND_FLAG_IMMEDIATE):
-			lobbies.append({
-				"id": lobby_id,
-				"host": Steam.getFriendPersonaName(owner_id),
-			})
-	lobbies_found.emit(lobbies)
-	status_changed.emit("Found %d friends' lobbies" % lobbies.size())
 
 func _on_steam_join_timeout(lobby_id: int) -> void:
 	if _pending_lobby_id != lobby_id:
