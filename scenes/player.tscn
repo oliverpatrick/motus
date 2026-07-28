@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://bjoeq7phj2f0j"]
 
-[ext_resource type="Script" path="res://components/actors/player_controller/player_controller.gd" id="1_4oe5l"]
-[ext_resource type="PackedScene" path="res://scenes/character.tscn" id="1_w7cki"]
-[ext_resource type="AudioStream" path="res://sound/gamemaster_audio/footstep_concrete_run_10.wav" id="4_cnnrf"]
-[ext_resource type="AudioStream" path="res://sound/gamemaster_audio/footstep_concrete_run_11.wav" id="5_p7cew"]
-[ext_resource type="AudioStream" path="res://sound/gamemaster_audio/footstep_concrete_run_12.wav" id="6_fx4y5"]
-[ext_resource type="AudioStream" path="res://sound/gamemaster_audio/footstep_concrete_run_13.wav" id="7_fer5m"]
-[ext_resource type="AudioStream" path="res://sound/gamemaster_audio/footstep_concrete_run_14.wav" id="8_kbdln"]
-[ext_resource type="AudioStream" path="res://sound/gamemaster_audio/footstep_concrete_run_15.wav" id="9_05dbp"]
-[ext_resource type="AudioStream" path="res://sound/gamemaster_audio/footstep_concrete_run_17.wav" id="10_vo874"]
+[ext_resource type="Script" uid="uid://dm8i0sb6q1rgc" path="res://components/actors/player_controller/player_controller.gd" id="1_4oe5l"]
+[ext_resource type="PackedScene" uid="uid://pxih4kta76ei" path="res://scenes/character.tscn" id="1_w7cki"]
+[ext_resource type="AudioStream" uid="uid://bjlhkd3wtaihh" path="res://sound/gamemaster_audio/footstep_concrete_run_10.wav" id="4_cnnrf"]
+[ext_resource type="AudioStream" uid="uid://dt2wv8ggt1bt2" path="res://sound/gamemaster_audio/footstep_concrete_run_11.wav" id="5_p7cew"]
+[ext_resource type="AudioStream" uid="uid://jmubd76c4qrq" path="res://sound/gamemaster_audio/footstep_concrete_run_12.wav" id="6_fx4y5"]
+[ext_resource type="AudioStream" uid="uid://3nuh2iexd6ry" path="res://sound/gamemaster_audio/footstep_concrete_run_13.wav" id="7_fer5m"]
+[ext_resource type="AudioStream" uid="uid://4ifv40ch4es6" path="res://sound/gamemaster_audio/footstep_concrete_run_14.wav" id="8_kbdln"]
+[ext_resource type="AudioStream" uid="uid://d33w3s2tx4fxt" path="res://sound/gamemaster_audio/footstep_concrete_run_15.wav" id="9_05dbp"]
+[ext_resource type="AudioStream" uid="uid://e14745r4o16b" path="res://sound/gamemaster_audio/footstep_concrete_run_17.wav" id="10_vo874"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e3k8x"]
 radius = 0.4
@@ -48,8 +48,8 @@ look_sensitivity = 0.2
 [node name="Character" parent="." unique_id=1818212935 instance=ExtResource("1_w7cki")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="HeadAttachement" type="BoneAttachment3D" parent="Character/Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(1818212935, 1155259989) index="1" unique_id=1229381509]
-transform = Transform3D(0.99760634, -0.06131466, -0.031968534, 0.051279597, 0.966152, -0.25282478, 0.04638827, 0.25058028, 0.96698385, -0.022746157, 1.5183401, 0.02737267)
+[node name="HeadAttachement" type="BoneAttachment3D" parent="Character/Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(1818212935, 1997223577) index="1" unique_id=1229381509]
+transform = Transform3D(1, 0, 0, 0, 1, 5.587936e-08, 0, -5.587936e-08, 1, 0, 1.5687002, 0.0050998013)
 bone_name = "Head"
 bone_idx = 6
 
@@ -83,7 +83,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.13554849)
 stream = SubResource("AudioStreamRandomizer_p7cew")
 max_distance = 20.0
 panning_strength = 2.0
-bus = &"SoundEffects"
 attenuation_filter_cutoff_hz = 10000.0
 
 [node name="LandingSound" type="AudioStreamPlayer3D" parent="Sounds" unique_id=667524503]
@@ -92,7 +91,6 @@ stream = SubResource("AudioStreamRandomizer_reuap")
 volume_db = -10.0
 max_distance = 20.0
 panning_strength = 2.0
-bus = &"SoundEffects"
 attenuation_filter_cutoff_hz = 10000.0
 
 [editable path="Character"]

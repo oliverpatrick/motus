@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Adhoc"
-run/main_scene="res://scenes/1-third_person_character.tscn"
+config/name="motus"
+run/main_scene="res://scenes/test_scenes/tech_bench.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
