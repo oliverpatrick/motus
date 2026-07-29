@@ -5,9 +5,8 @@
 [ext_resource type="Script" uid="uid://djovk1axp2xxx" path="res://components/actors/player_controller/camera/camera_controller.gd" id="2_ow3rq"]
 [ext_resource type="Script" uid="uid://b3t8vgwat7up1" path="res://components/actors/player_controller/reticle.gd" id="2_s2hdb"]
 [ext_resource type="Script" uid="uid://brg3qcv2hrlyl" path="res://components/actors/player_controller/ui/minimap_camera.gd" id="2_xyy1t"]
-[ext_resource type="Script" uid="uid://bsyenkcl2agcq" path="res://components/minimap/icon_component.gd" id="3_hbt8r"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="6_pause"]
-[ext_resource type="Script" path="res://components/actors/player_controller/components/mouse_capture_component.gd" id="7_mouse"]
+[ext_resource type="Script" uid="uid://bxb5pcso3pnx0" path="res://components/actors/player_controller/components/mouse_capture_component.gd" id="7_mouse"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ydrpt"]
 radius = 0.4
@@ -15,6 +14,9 @@ height = 1.8
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_0qwk2"]
 radius = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_fp_dummy"]
+size = Vector3(0.5, 0.18, 0.8)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mvd8g"]
 resource_name = "M_Main"
@@ -285,9 +287,6 @@ fill_from = Vector2(0.5, 0.5)
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hbt8r"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_fp_dummy"]
-size = Vector3(0.5, 0.18, 0.8)
-
 [node name="PlayerController" type="CharacterBody3D" unique_id=200425546 groups=["Player"]]
 script = ExtResource("1_u7vv4")
 
@@ -320,13 +319,15 @@ transform = Transform3D(1, -1.7763568e-15, 7.1054274e-15, 0, 1.0000001, 0, 0, 0,
 transform = Transform3D(1, 1.7763566e-15, -7.105426e-15, 0, 0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 0.3, 0, 0)
 fov = 40.0
 
-[node name="FirstPersonCamera" type="Camera3D" parent="CameraController/CameraPivot"]
+[node name="FirstPersonCamera" type="Camera3D" parent="CameraController/CameraPivot" unique_id=1410231826]
+top_level = true
 
-[node name="FirstPersonDummy" type="MeshInstance3D" parent="CameraController/CameraPivot/FirstPersonCamera"]
-position = Vector3(0.25, -0.3, -0.65)
+[node name="FirstPersonDummy" type="MeshInstance3D" parent="CameraController/CameraPivot/FirstPersonCamera" unique_id=1098080944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.3, -0.65)
 mesh = SubResource("BoxMesh_fp_dummy")
 
 [node name="CharacterMesh" type="Node3D" parent="." unique_id=1953196709]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="PlayerTag" type="Node3D" parent="CharacterMesh" unique_id=1092257260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -830,7 +831,7 @@ script = ExtResource("2_xyy1t")
 
 [node name="Components" type="Node" parent="." unique_id=243575789]
 
-[node name="MouseCaptureComponent" type="Node" parent="Components"]
+[node name="MouseCaptureComponent" type="Node" parent="Components" unique_id=575104283]
 script = ExtResource("7_mouse")
 
 [node name="HealthComponent" type="Node" parent="Components" unique_id=1013564027]
@@ -842,16 +843,6 @@ script = ExtResource("7_mouse")
 [node name="InputComponent" type="Node" parent="Components" unique_id=1744373215]
 
 [node name="SoundsComponent" type="Node" parent="Components" unique_id=1669397797]
-
-[node name="IconComponent" type="Node" parent="Components" unique_id=1994385916]
-script = ExtResource("3_hbt8r")
-
-[node name="IconSprite" type="Sprite3D" parent="Components/IconComponent" unique_id=824251327]
-layers = 524288
-pixel_size = 0.001
-axis = 1
-no_depth_test = true
-fixed_size = true
 
 [node name="Visuals" type="Node" parent="." unique_id=1627009895]
 
@@ -871,12 +862,12 @@ mouse_capture_component = NodePath("../../../Components/MouseCaptureComponent")
 
 [node name="MarginContainer" type="MarginContainer" parent="Visuals/PlayerHUD" unique_id=251709650]
 layout_mode = 1
-mouse_filter = 2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
@@ -904,9 +895,10 @@ size_flags_stretch_ratio = 0.1
 texture = SubResource("PlaceholderTexture2D_hbt8r")
 
 [node name="Crosshair" type="Control" parent="Visuals/PlayerHUD" unique_id=1300569483]
+anchors_preset = 0
 
 [node name="Reticle" type="CenterContainer" parent="Visuals/PlayerHUD/Crosshair" unique_id=1875256894]
-anchors_preset = 8
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5

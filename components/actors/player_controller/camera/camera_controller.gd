@@ -8,7 +8,7 @@ extends Node3D
 @export var character_mesh: Node3D
 @export var first_person_mesh: Node3D
 @export var mouse_capture_component: MouseCaptureComponent
-@export_range(0.0, 1.0) var look_sensitivity := 0.01
+@export_range(0.0, 1.0) var look_sensitivity := 1.0
 @export var tilt_limit := Vector2(5, -80)
 
 var _first_person := false
@@ -30,16 +30,17 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	camera_pivot.global_position = player_body.global_position + _pivot_offset
-	player_body.global_rotation.y = lerp_angle(player_body.global_rotation.y, camera_pivot.global_rotation.y, 8.0 * delta)
+	first_person_camera.global_transform = camera_pivot.global_transform
+	player_body.global_rotation.y = camera_pivot.global_rotation.y if _first_person else lerp_angle(player_body.global_rotation.y, camera_pivot.global_rotation.y, 8.0 * delta)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("change_camera"):
 		_set_first_person(not _first_person)
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		camera_pivot.rotation.y -= event.screen_relative.x * look_sensitivity * 0.01
+		camera_pivot.rotation.y -= event.screen_relative.x * look_sensitivity * 0.5
 		var vertical_direction := -1.0 if _invert_y else 1.0
-		camera_pivot.rotation.x -= event.screen_relative.y * look_sensitivity * 0.01 * vertical_direction
+		camera_pivot.rotation.x -= event.screen_relative.y * look_sensitivity * 0.5 * vertical_direction
 		camera_pivot.rotation.x = clampf(camera_pivot.rotation.x, deg_to_rad(tilt_limit.y), deg_to_rad(tilt_limit.x))
 
 func _set_first_person(enabled: bool) -> void:
