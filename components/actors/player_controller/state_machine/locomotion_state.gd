@@ -24,6 +24,6 @@ func grounded_state(input: InputResource, allow_crouch_press := true) -> StringN
 	var magnitude := input.input_direction.length()
 	if is_zero_approx(magnitude):
 		return &"Idle"
-	if input.sprint_pressed:
+	if input.sprint_pressed and state_machine.stamina.can_sprint():
 		return &"Sprint"
 	return &"Walk" if magnitude < movement.walk_threshold else &"Run"

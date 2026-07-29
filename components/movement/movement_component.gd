@@ -19,6 +19,7 @@ var crouched := false:
 	set(value):
 		crouched = value
 		_apply_crouch_shape()
+var animation_direction := Vector2.ZERO
 
 var _standing_height := 1.8
 var _standing_position_y := 0.9
@@ -29,9 +30,11 @@ func _ready() -> void:
 	if capsule:
 		_standing_height = capsule.height
 	_standing_position_y = collision_shape.position.y
+	_apply_crouch_shape()
 
 
 func move(input_direction: Vector2, speed: float, delta: float) -> void:
+	animation_direction = input_direction.normalized()
 	var direction := (player.global_basis * Vector3(input_direction.x, 0.0, input_direction.y)).normalized()
 	var target := Vector2(direction.x, direction.z) * speed
 	var horizontal := Vector2(player.velocity.x, player.velocity.z).move_toward(target, acceleration * delta)
@@ -42,6 +45,7 @@ func move(input_direction: Vector2, speed: float, delta: float) -> void:
 
 
 func stop(delta: float) -> void:
+	animation_direction = Vector2.ZERO
 	var horizontal := Vector2(player.velocity.x, player.velocity.z).move_toward(Vector2.ZERO, deceleration * delta)
 	player.velocity.x = horizontal.x
 	player.velocity.z = horizontal.y

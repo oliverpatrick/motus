@@ -1,39 +1,74 @@
 class_name PlayerController extends CharacterBody3D
 
-const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
+@onready var input_component: InputComponent = $Components/InputComponent
+@onready var locomotion_state_machine: LocomotionStateMachine = $LocomotionStateMachine
+@onready var health: HealthComponent = $Components/HealthComponent
+@onready var stamina: StaminaComponent = $Components/StaminaComponent
+@onready var equipment: EquipmentComponent = $Components/EquipmentComponent
+@onready var animation_component: PlayerAnimationComponent = $Components/AnimationComponent
+@onready var player_hud = $Visuals/PlayerHUD
+@onready var weapon_wheel: WeaponWheel = $Visuals/PlayerHUD/WeaponWheel
+@onready var player_tag: Node3D = $CharacterMesh/PlayerTag
+@onready var player_name_label: Label3D = $CharacterMesh/PlayerTag/Name
 
-@onready var input_component = $Components/InputComponent as InputComponent
-@onready var locomotion_state_machine = $LocomotionStateMachine
+var display_name := "":
+	set(value):
+		display_name = value
+		if is_node_ready():
+			player_name_label.text = value
+			_announce_join()
+
+var _spawn_transform := Transform3D.IDENTITY
+var _join_announced := false
+
 
 func _ready() -> void:
 	var authority := is_multiplayer_authority()
 	set_physics_process(authority)
-	get_node("Visuals/PlayerHUD").visible = authority
+	set_process_unhandled_input(authority)
+	player_hud.visible = authority
+	player_tag.visible = not authority
+	health.died.connect(_on_health_died)
+	_spawn_transform = global_transform
+	if authority:
+		display_name = Steam.getPersonaName() if NetworkManager.steam_available else "Player %s" % multiplayer.get_unique_id()
+	else:
+		player_name_label.text = display_name
+		_announce_join()
+
 
 func _physics_process(delta: float) -> void:
-	if not is_multiplayer_authority():
+	locomotion_state_machine.update(input_component.get_inputs(), delta)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("shoot") and equipment.selected_slot == 0 and not weapon_wheel.is_open and locomotion_state_machine.current_state_name != &"Death" and not animation_component.is_punching:
+		animation_component.request_punch()
+		get_viewport().set_input_as_handled()
+
+
+func begin_death() -> void:
+	if is_multiplayer_authority():
+		player_hud.set_erased_visible(true)
+
+
+func respawn() -> void:
+	global_transform = _spawn_transform
+	velocity = Vector3.ZERO
+	health.reset()
+	stamina.reset()
+	player_hud.set_erased_visible(false)
+
+
+func _announce_join() -> void:
+	if is_multiplayer_authority() or _join_announced or display_name.is_empty():
 		return
-	
-	var input = input_component.get_inputs()
-	locomotion_state_machine.update(input, delta)
-	# Add the gravity.
-	#if not is_on_floor():
-		#velocity += get_gravity() * delta
-#
-	## Handle jump.
-	#if Input.is_action_just_pressed("jump") and is_on_floor():
-		#velocity.y = JUMP_VELOCITY
-#
-	## Get the input direction and handle the movement/deceleration.
-	## As good practice, you should replace UI actions with custom gameplay actions.
-	#var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	#var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	#if direction:
-		#velocity.x = direction.x * SPEED
-		#velocity.z = direction.z * SPEED
-	#else:
-		#velocity.x = move_toward(velocity.x, 0, SPEED)
-		#velocity.z = move_toward(velocity.z, 0, SPEED)
-#
-	#move_and_slide()
+	_join_announced = true
+	NetworkManager.player_joined.emit(display_name)
+
+
+func _on_health_died() -> void:
+	var shown_name := display_name if not display_name.is_empty() else "Player %s" % get_multiplayer_authority()
+	NetworkManager.player_died.emit(shown_name)
+	if is_multiplayer_authority():
+		locomotion_state_machine.kill()

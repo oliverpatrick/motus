@@ -1,0 +1,168 @@
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://h2jxgb0igfs4"]
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_crouch_idle"]
+animation = &"Crouch_Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_crouch_fwd"]
+animation = &"Crouch_Fwd"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_crouch_fwd_l"]
+animation = &"Crouch_Fwd_L"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_crouch_fwd_r"]
+animation = &"Crouch_Fwd_R"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_crouch_bwd"]
+animation = &"Crouch_Bwd"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_crouch_bwd_l"]
+animation = &"Crouch_Bwd_L"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_crouch_bwd_r"]
+animation = &"Crouch_Bwd_R"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_crouch_left"]
+animation = &"Crouch_Left"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_crouch_right"]
+animation = &"Crouch_Right"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="BlendSpace_crouch"]
+blend_point_0/node = SubResource("Animation_crouch_idle")
+blend_point_0/pos = Vector2(0, 0)
+blend_point_0/name = &"0"
+blend_point_1/node = SubResource("Animation_crouch_fwd")
+blend_point_1/pos = Vector2(0, 1)
+blend_point_1/name = &"1"
+blend_point_2/node = SubResource("Animation_crouch_fwd_l")
+blend_point_2/pos = Vector2(-0.707, 0.707)
+blend_point_2/name = &"2"
+blend_point_3/node = SubResource("Animation_crouch_fwd_r")
+blend_point_3/pos = Vector2(0.707, 0.707)
+blend_point_3/name = &"3"
+blend_point_4/node = SubResource("Animation_crouch_bwd")
+blend_point_4/pos = Vector2(0, -1)
+blend_point_4/name = &"4"
+blend_point_5/node = SubResource("Animation_crouch_bwd_l")
+blend_point_5/pos = Vector2(-0.707, -0.707)
+blend_point_5/name = &"5"
+blend_point_6/node = SubResource("Animation_crouch_bwd_r")
+blend_point_6/pos = Vector2(0.707, -0.707)
+blend_point_6/name = &"6"
+blend_point_7/node = SubResource("Animation_crouch_left")
+blend_point_7/pos = Vector2(-1, 0)
+blend_point_7/name = &"7"
+blend_point_8/node = SubResource("Animation_crouch_right")
+blend_point_8/pos = Vector2(1, 0)
+blend_point_8/name = &"8"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_death"]
+animation = &"Death01"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_idle"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_jump"]
+animation = &"Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_jump_land"]
+animation = &"Jump_Land"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_jump_start"]
+animation = &"Jump_Start"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_jog_fwd"]
+animation = &"Jog_Fwd"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_jog_fwd_l"]
+animation = &"Jog_Fwd_L"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_jog_fwd_r"]
+animation = &"Jog_Fwd_R"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_jog_bwd"]
+animation = &"Jog_Bwd"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_jog_bwd_l"]
+animation = &"Jog_Bwd_L"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_jog_bwd_r"]
+animation = &"Jog_Bwd_R"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_jog_left"]
+animation = &"Jog_Left"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_jog_right"]
+animation = &"Jog_Right"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="BlendSpace_locomotion"]
+blend_point_0/node = SubResource("Animation_jog_fwd")
+blend_point_0/pos = Vector2(0, 1)
+blend_point_0/name = &"0"
+blend_point_1/node = SubResource("Animation_jog_fwd_l")
+blend_point_1/pos = Vector2(-0.707, 0.707)
+blend_point_1/name = &"1"
+blend_point_2/node = SubResource("Animation_jog_fwd_r")
+blend_point_2/pos = Vector2(0.707, 0.707)
+blend_point_2/name = &"2"
+blend_point_3/node = SubResource("Animation_jog_bwd")
+blend_point_3/pos = Vector2(0, -1)
+blend_point_3/name = &"3"
+blend_point_4/node = SubResource("Animation_jog_bwd_l")
+blend_point_4/pos = Vector2(-0.707, -0.707)
+blend_point_4/name = &"4"
+blend_point_5/node = SubResource("Animation_jog_bwd_r")
+blend_point_5/pos = Vector2(0.707, -0.707)
+blend_point_5/name = &"5"
+blend_point_6/node = SubResource("Animation_jog_left")
+blend_point_6/pos = Vector2(-1, 0)
+blend_point_6/name = &"6"
+blend_point_7/node = SubResource("Animation_jog_right")
+blend_point_7/pos = Vector2(1, 0)
+blend_point_7/name = &"7"
+
+[sub_resource type="AnimationNodeTimeScale" id="TimeScale_locomotion"]
+
+[sub_resource type="AnimationNodeBlendTree" id="BlendTree_locomotion"]
+graph_offset = Vector2(-260, -80)
+nodes/BlendSpace/node = SubResource("BlendSpace_locomotion")
+nodes/BlendSpace/position = Vector2(0, 0)
+nodes/TimeScale/node = SubResource("TimeScale_locomotion")
+nodes/TimeScale/position = Vector2(220, 0)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"BlendSpace"]
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_sprint"]
+animation = &"Sprint"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_punch_jab"]
+animation = &"Punch_Jab"
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_punch_cross"]
+animation = &"Punch_Cross"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition"]
+xfade_time = 0.15
+
+[resource]
+states/Crouch/node = SubResource("BlendSpace_crouch")
+states/Crouch/position = Vector2(587, 200)
+states/Death/node = SubResource("Animation_death")
+states/Death/position = Vector2(900, 350)
+states/Idle/node = SubResource("Animation_idle")
+states/Idle/position = Vector2(724, 48)
+states/Jump/node = SubResource("Animation_jump")
+states/Jump/position = Vector2(418, 304)
+states/JumpLand/node = SubResource("Animation_jump_land")
+states/JumpLand/position = Vector2(663, 354)
+states/JumpStart/node = SubResource("Animation_jump_start")
+states/JumpStart/position = Vector2(375, 147)
+states/Locomotion/node = SubResource("BlendTree_locomotion")
+states/Locomotion/position = Vector2(464, 60)
+states/PunchCross/node = SubResource("Animation_punch_cross")
+states/PunchCross/position = Vector2(1000, 100)
+states/PunchJab/node = SubResource("Animation_punch_jab")
+states/PunchJab/position = Vector2(1000, 220)
+states/Sprint/node = SubResource("Animation_sprint")
+states/Sprint/position = Vector2(778, 192)
+transitions = ["Idle", "Locomotion", SubResource("Transition"), "Locomotion", "Idle", SubResource("Transition"), "Idle", "Crouch", SubResource("Transition"), "Crouch", "Idle", SubResource("Transition"), "Idle", "Sprint", SubResource("Transition"), "Sprint", "Idle", SubResource("Transition"), "Locomotion", "Crouch", SubResource("Transition"), "Crouch", "Locomotion", SubResource("Transition"), "Locomotion", "Sprint", SubResource("Transition"), "Sprint", "Locomotion", SubResource("Transition"), "Crouch", "Sprint", SubResource("Transition"), "Sprint", "Crouch", SubResource("Transition"), "Idle", "JumpStart", SubResource("Transition"), "Locomotion", "JumpStart", SubResource("Transition"), "Crouch", "JumpStart", SubResource("Transition"), "Sprint", "JumpStart", SubResource("Transition"), "Idle", "Jump", SubResource("Transition"), "Locomotion", "Jump", SubResource("Transition"), "Crouch", "Jump", SubResource("Transition"), "Sprint", "Jump", SubResource("Transition"), "JumpStart", "Jump", SubResource("Transition"), "JumpStart", "JumpLand", SubResource("Transition"), "Jump", "JumpLand", SubResource("Transition"), "JumpLand", "Idle", SubResource("Transition"), "JumpLand", "Locomotion", SubResource("Transition"), "JumpLand", "Crouch", SubResource("Transition"), "JumpLand", "Sprint", SubResource("Transition"), "Idle", "Death", SubResource("Transition"), "Locomotion", "Death", SubResource("Transition"), "Crouch", "Death", SubResource("Transition"), "Sprint", "Death", SubResource("Transition"), "JumpStart", "Death", SubResource("Transition"), "Jump", "Death", SubResource("Transition"), "JumpLand", "Death", SubResource("Transition"), "Death", "Idle", SubResource("Transition"), "Idle", "PunchJab", SubResource("Transition"), "Idle", "PunchCross", SubResource("Transition"), "Locomotion", "PunchJab", SubResource("Transition"), "Locomotion", "PunchCross", SubResource("Transition"), "Crouch", "PunchJab", SubResource("Transition"), "Crouch", "PunchCross", SubResource("Transition"), "Sprint", "PunchJab", SubResource("Transition"), "Sprint", "PunchCross", SubResource("Transition"), "JumpStart", "PunchJab", SubResource("Transition"), "JumpStart", "PunchCross", SubResource("Transition"), "Jump", "PunchJab", SubResource("Transition"), "Jump", "PunchCross", SubResource("Transition"), "JumpLand", "PunchJab", SubResource("Transition"), "JumpLand", "PunchCross", SubResource("Transition"), "PunchJab", "Idle", SubResource("Transition"), "PunchJab", "Locomotion", SubResource("Transition"), "PunchJab", "Crouch", SubResource("Transition"), "PunchJab", "Sprint", SubResource("Transition"), "PunchJab", "JumpStart", SubResource("Transition"), "PunchJab", "Jump", SubResource("Transition"), "PunchJab", "JumpLand", SubResource("Transition"), "PunchCross", "Idle", SubResource("Transition"), "PunchCross", "Locomotion", SubResource("Transition"), "PunchCross", "Crouch", SubResource("Transition"), "PunchCross", "Sprint", SubResource("Transition"), "PunchCross", "JumpStart", SubResource("Transition"), "PunchCross", "Jump", SubResource("Transition"), "PunchCross", "JumpLand", SubResource("Transition"), "PunchJab", "Death", SubResource("Transition"), "PunchCross", "Death", SubResource("Transition")]
+graph_offset = Vector2(-161, 42)

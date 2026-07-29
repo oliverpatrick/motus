@@ -1,0 +1,56 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://gsgqry87hhkw"]
+
+[ext_resource type="Animation" uid="uid://pia0xdosfo8q" path="res://assets/animations/Idle.res" id="1_idle"]
+[ext_resource type="Animation" uid="uid://dlxpkvipv7j3f" path="res://assets/animations/Jog_Fwd.res" id="2_jog_fwd"]
+[ext_resource type="Animation" uid="uid://3bfuw70d5rlc" path="res://assets/animations/Jog_Fwd_L.res" id="3_jog_fwd_l"]
+[ext_resource type="Animation" uid="uid://chylr5lh7piva" path="res://assets/animations/Jog_Fwd_R.res" id="4_jog_fwd_r"]
+[ext_resource type="Animation" uid="uid://cx7t5h0jtscd6" path="res://assets/animations/Jog_Bwd.res" id="5_jog_bwd"]
+[ext_resource type="Animation" uid="uid://btwseq15q08bt" path="res://assets/animations/Jog_Bwd_L.res" id="6_jog_bwd_l"]
+[ext_resource type="Animation" uid="uid://cexl3a10i2u31" path="res://assets/animations/Jog_Bwd_R.res" id="7_jog_bwd_r"]
+[ext_resource type="Animation" uid="uid://bnvpd4u1ghw0s" path="res://assets/animations/Jog_Left.res" id="8_jog_left"]
+[ext_resource type="Animation" uid="uid://b1df8t34fwy4a" path="res://assets/animations/Jog_Right.res" id="9_jog_right"]
+[ext_resource type="Animation" uid="uid://ra7g4ekmisrl" path="res://assets/animations/Crouch_Idle.res" id="10_crouch_idle"]
+[ext_resource type="Animation" uid="uid://caq16chf6bquq" path="res://assets/animations/Crouch_Fwd.res" id="11_crouch_fwd"]
+[ext_resource type="Animation" uid="uid://d2cjx67560yx7" path="res://assets/animations/Crouch_Fwd_L.res" id="12_crouch_fwd_l"]
+[ext_resource type="Animation" uid="uid://bkqebw17ine4v" path="res://assets/animations/Crouch_Fwd_R.res" id="13_crouch_fwd_r"]
+[ext_resource type="Animation" uid="uid://bgcqksd5o81un" path="res://assets/animations/Crouch_Bwd.res" id="14_crouch_bwd"]
+[ext_resource type="Animation" uid="uid://bxw4txqm127qd" path="res://assets/animations/Crouch_Bwd_L.res" id="15_crouch_bwd_l"]
+[ext_resource type="Animation" uid="uid://c8tr3qqowuk8s" path="res://assets/animations/Crouch_Bwd_R.res" id="16_crouch_bwd_r"]
+[ext_resource type="Animation" uid="uid://d4jdpkxqp2bsc" path="res://assets/animations/Crouch_Left.res" id="17_crouch_left"]
+[ext_resource type="Animation" uid="uid://b64qdt0452iko" path="res://assets/animations/Crouch_Right.res" id="18_crouch_right"]
+[ext_resource type="Animation" uid="uid://ccbukgfycuqqb" path="res://assets/animations/Sprint.res" id="19_sprint"]
+[ext_resource type="Animation" uid="uid://c4viks5ficbql" path="res://assets/animations/Jump_Start.res" id="20_jump_start"]
+[ext_resource type="Animation" uid="uid://bnugn15vmcw5d" path="res://assets/animations/Jump.res" id="21_jump"]
+[ext_resource type="Animation" uid="uid://cl0wnhnvvyo21" path="res://assets/animations/Jump_Land.res" id="22_jump_land"]
+[ext_resource type="Animation" uid="uid://c2xmgsi5t0mx4" path="res://assets/animations/Death01.res" id="23_death"]
+[ext_resource type="Animation" path="res://assets/animations/Punch_Jab.res" id="24_punch_jab"]
+[ext_resource type="Animation" path="res://assets/animations/Punch_Cross.res" id="25_punch_cross"]
+
+[resource]
+_data = {
+&"Crouch_Bwd": ExtResource("14_crouch_bwd"),
+&"Crouch_Bwd_L": ExtResource("15_crouch_bwd_l"),
+&"Crouch_Bwd_R": ExtResource("16_crouch_bwd_r"),
+&"Crouch_Fwd": ExtResource("11_crouch_fwd"),
+&"Crouch_Fwd_L": ExtResource("12_crouch_fwd_l"),
+&"Crouch_Fwd_R": ExtResource("13_crouch_fwd_r"),
+&"Crouch_Idle": ExtResource("10_crouch_idle"),
+&"Crouch_Left": ExtResource("17_crouch_left"),
+&"Crouch_Right": ExtResource("18_crouch_right"),
+&"Death01": ExtResource("23_death"),
+&"Idle": ExtResource("1_idle"),
+&"Jog_Bwd": ExtResource("5_jog_bwd"),
+&"Jog_Bwd_L": ExtResource("6_jog_bwd_l"),
+&"Jog_Bwd_R": ExtResource("7_jog_bwd_r"),
+&"Jog_Fwd": ExtResource("2_jog_fwd"),
+&"Jog_Fwd_L": ExtResource("3_jog_fwd_l"),
+&"Jog_Fwd_R": ExtResource("4_jog_fwd_r"),
+&"Jog_Left": ExtResource("8_jog_left"),
+&"Jog_Right": ExtResource("9_jog_right"),
+&"Jump": ExtResource("21_jump"),
+&"Jump_Land": ExtResource("22_jump_land"),
+&"Jump_Start": ExtResource("20_jump_start"),
+&"Punch_Cross": ExtResource("25_punch_cross"),
+&"Punch_Jab": ExtResource("24_punch_jab"),
+&"Sprint": ExtResource("19_sprint")
+}

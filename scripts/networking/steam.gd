@@ -8,23 +8,30 @@ signal sessions_updated(sessions: Array)
 signal session_error(message: String)
 
 const MAX_PLAYERS := 4
+const APP_ID := 480
 var lobby_id := 0
-var pending_visibility := "private"
+var pending_visibility := "friends"
+var initialized := false
 
 
 func available() -> bool:
-	return Engine.has_singleton("Steam") and Steam.isSteamRunning()
+	return initialized and Steam.isSteamRunning()
 
 
 func _ready() -> void:
 	if not Engine.has_singleton("Steam"):
+		return
+	var result: Dictionary = Steam.steamInitEx(APP_ID, true)
+	initialized = result.get("status", -1) == Steam.STEAM_API_INIT_RESULT_OK
+	if not initialized:
+		push_warning("Steam initialization failed: %s" % result.get("verbal", result))
 		return
 	Steam.lobby_created.connect(_on_lobby_created)
 	Steam.lobby_joined.connect(_on_lobby_joined)
 	Steam.lobby_match_list.connect(_on_lobby_match_list)
 
 
-func host(visibility := "private") -> Error:
+func host(visibility := "friends") -> Error:
 	if not available():
 		return ERR_UNAVAILABLE
 	pending_visibility = visibility

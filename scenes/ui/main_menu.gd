@@ -68,6 +68,10 @@ func _on_new_game_pressed() -> void:
 
 
 func _on_test_level_pressed() -> void:
+	if Settings.get_value("general", "allow_session_joining"):
+		var error := NetworkManager.host_session(Settings.get_value("general", "session_visibility"))
+		if error == OK and not NetworkManager.is_session_active:
+			await NetworkManager.session_started
 	get_tree().change_scene_to_file("res://scenes/test_scenes/test_level.tscn")
 
 

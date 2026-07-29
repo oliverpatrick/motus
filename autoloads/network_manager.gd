@@ -5,6 +5,8 @@ signal session_joined(info: Dictionary)
 signal session_left
 signal sessions_updated(sessions: Array)
 signal session_error(message: String)
+signal player_joined(display_name: String)
+signal player_died(display_name: String)
 
 var transport_name := "Offline"
 var session_info := {}
@@ -27,13 +29,19 @@ func _ready() -> void:
 	_steam.sessions_updated.connect(sessions_updated.emit)
 
 
-func host_session(visibility := "private") -> Error:
-	_transport = _steam if steam_available else _enet
+func host_session(visibility := "friends") -> Error:
+	if steam_available:
+		_transport = _steam
+	else:
+		_transport = _enet
 	return _transport.host(visibility)
 
 
 func join_session(session_id: String) -> Error:
-	_transport = _steam if steam_available else _enet
+	if steam_available:
+		_transport = _steam
+	else:
+		_transport = _enet
 	return _transport.join(session_id)
 
 

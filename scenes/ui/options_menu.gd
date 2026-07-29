@@ -51,9 +51,9 @@ func _ready() -> void:
 	%MouseSensitivity.value_changed.connect(func(value: float) -> void: _change("general", "mouse_sensitivity", value))
 	%InvertY.toggled.connect(func(value: bool) -> void: _change("general", "invert_y", value))
 	%AllowSessionJoining.toggled.connect(func(value: bool) -> void: _change("general", "allow_session_joining", value))
-	%SessionVisibility.add_item("PRIVATE")
+	%SessionVisibility.add_item("FRIENDS")
 	%SessionVisibility.add_item("PUBLIC")
-	%SessionVisibility.item_selected.connect(func(index: int) -> void: _change("general", "session_visibility", ["private", "public"][index]))
+	%SessionVisibility.item_selected.connect(func(index: int) -> void: _change("general", "session_visibility", ["friends", "public"][index]))
 	_build_binding_rows()
 	%Accept.pressed.connect(_accept)
 	%Defaults.pressed.connect(_restore_defaults)
@@ -117,7 +117,8 @@ func _change(section: String, key: String, value: Variant) -> void:
 	if _syncing:
 		return
 	Settings.set_value(section, key, value)
-	Settings.apply()
+	if section != "display":
+		Settings.apply(section)
 
 
 func _sync_controls() -> void:
@@ -133,7 +134,7 @@ func _sync_controls() -> void:
 	%MouseSensitivity.value = Settings.get_value("general", "mouse_sensitivity")
 	%InvertY.button_pressed = Settings.get_value("general", "invert_y")
 	%AllowSessionJoining.button_pressed = Settings.get_value("general", "allow_session_joining")
-	%SessionVisibility.select(0 if Settings.get_value("general", "session_visibility") == "private" else 1)
+	%SessionVisibility.select(0 if Settings.get_value("general", "session_visibility") == "friends" else 1)
 	_refresh_bindings()
 	_syncing = false
 
@@ -151,6 +152,7 @@ func _accept() -> void:
 	Settings.save()
 	hide()
 	closed.emit()
+	Settings.apply()
 
 
 func _restore_defaults() -> void:

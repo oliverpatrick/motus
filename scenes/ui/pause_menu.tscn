@@ -1,23 +1,21 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://d4ashrnmnxm5o"]
 
-[ext_resource type="Script" path="res://scenes/ui/pause_menu.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/ui/options_menu.tscn" id="2"]
+[ext_resource type="Script" uid="uid://bw4drcrubljai" path="res://scenes/ui/pause_menu.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://52shdv5slthw" path="res://scenes/ui/options_menu.tscn" id="2"]
 
-[node name="PauseMenu" type="Control"]
+[node name="PauseMenu" type="Control" unique_id=1412897021]
 unique_name_in_owner = true
 process_mode = 3
-layout_mode = 1
+z_index = 100
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 16
-z_index = 100
-mouse_filter = 0
 script = ExtResource("1")
 
-[node name="Dimmer" type="ColorRect" parent="."]
+[node name="Dimmer" type="ColorRect" parent="." unique_id=138675649]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,7 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.75)
 
-[node name="Tabs" type="TabContainer" parent="."]
+[node name="Tabs" type="TabContainer" parent="." unique_id=582078652]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -40,61 +38,69 @@ offset_right = 260.0
 offset_bottom = 210.0
 grow_horizontal = 2
 grow_vertical = 2
+current_tab = 0
 
-[node name="PAUSE" type="VBoxContainer" parent="Tabs"]
+[node name="PAUSE" type="VBoxContainer" parent="Tabs" unique_id=122967346]
 layout_mode = 2
 theme_override_constants/separation = 12
+metadata/_tab_index = 0
 
-[node name="Title" type="Label" parent="Tabs/PAUSE"]
+[node name="Title" type="Label" parent="Tabs/PAUSE" unique_id=397638658]
 layout_mode = 2
 text = "PAUSED"
 horizontal_alignment = 1
 
-[node name="Resume" type="Button" parent="Tabs/PAUSE"]
+[node name="Resume" type="Button" parent="Tabs/PAUSE" unique_id=623982951]
 unique_name_in_owner = true
 layout_mode = 2
 text = "RESUME"
 
-[node name="Options" type="Button" parent="Tabs/PAUSE"]
+[node name="Options" type="Button" parent="Tabs/PAUSE" unique_id=700786747]
 unique_name_in_owner = true
 layout_mode = 2
 text = "OPTIONS"
 
-[node name="LeaveSession" type="Button" parent="Tabs/PAUSE"]
+[node name="LeaveSession" type="Button" parent="Tabs/PAUSE" unique_id=204243108]
 unique_name_in_owner = true
 layout_mode = 2
-text = "LEAVE SESSION / MAIN MENU"
+text = "GO TO MAIN MENU"
 
-[node name="ONLINE" type="VBoxContainer" parent="Tabs"]
+[node name="ONLINE" type="VBoxContainer" parent="Tabs" unique_id=183068568]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
+metadata/_tab_index = 1
 
-[node name="Transport" type="Label" parent="Tabs/ONLINE"]
+[node name="Transport" type="Label" parent="Tabs/ONLINE" unique_id=1449597534]
 unique_name_in_owner = true
 layout_mode = 2
+horizontal_alignment = 1
 
-[node name="Host" type="Label" parent="Tabs/ONLINE"]
+[node name="Host" type="Label" parent="Tabs/ONLINE" unique_id=1289023156]
 unique_name_in_owner = true
 layout_mode = 2
+horizontal_alignment = 1
 
-[node name="Visibility" type="Label" parent="Tabs/ONLINE"]
+[node name="Visibility" type="Label" parent="Tabs/ONLINE" unique_id=884766159]
 unique_name_in_owner = true
 layout_mode = 2
+horizontal_alignment = 1
 
-[node name="SessionId" type="Label" parent="Tabs/ONLINE"]
+[node name="SessionId" type="Label" parent="Tabs/ONLINE" unique_id=1084681031]
 unique_name_in_owner = true
 layout_mode = 2
+horizontal_alignment = 1
 
-[node name="PlayerCount" type="Label" parent="Tabs/ONLINE"]
+[node name="PlayerCount" type="Label" parent="Tabs/ONLINE" unique_id=2074394187]
 unique_name_in_owner = true
 layout_mode = 2
+horizontal_alignment = 1
 
-[node name="InviteFriends" type="Button" parent="Tabs/ONLINE"]
+[node name="InviteFriends" type="Button" parent="Tabs/ONLINE" unique_id=2024928784]
 unique_name_in_owner = true
 layout_mode = 2
 text = "INVITE FRIENDS"
 
-[node name="OptionsMenu" parent="." instance=ExtResource("2")]
-unique_name_in_owner = true
+[node name="OptionsMenu" parent="." unique_id=181437991 instance=ExtResource("2")]
 visible = false
 layout_mode = 1

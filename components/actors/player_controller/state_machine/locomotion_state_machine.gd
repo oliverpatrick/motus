@@ -3,6 +3,8 @@ extends Node
 
 @export var player: PlayerController
 @export var movement: MovementComponent
+@export var health: HealthComponent
+@export var stamina: StaminaComponent
 @export var initial_state: LocomotionState
 
 var current_state_name: StringName
@@ -24,10 +26,17 @@ func _ready() -> void:
 func update(input: InputResource, delta: float) -> void:
 	if _current_state == null:
 		return
+	if current_state_name != &"Death":
+		stamina.update(current_state_name == &"Sprint", delta)
 	var next_state := _current_state.physics_update(input, delta)
 	if not next_state.is_empty() and next_state != current_state_name:
 		_transition_to(next_state)
 	player.move_and_slide()
+
+
+func kill() -> void:
+	if current_state_name != &"Death":
+		_transition_to(&"Death")
 
 
 func _transition_to(next_state: StringName) -> void:

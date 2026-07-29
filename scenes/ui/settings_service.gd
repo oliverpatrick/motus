@@ -33,12 +33,15 @@ func set_value(section: String, key: String, value: Variant) -> void:
 	_validate()
 
 
-func apply() -> void:
-	Engine.max_fps = get_value("general", "max_fps")
-	_apply_display()
-	_set_bus_volume("Master", get_value("sound", "master_volume"))
-	_set_bus_volume("Music", get_value("sound", "music_volume"))
-	_set_bus_volume("Effects", get_value("sound", "effects_volume"))
+func apply(section := "") -> void:
+	if section.is_empty() or section == "general":
+		Engine.max_fps = get_value("general", "max_fps")
+	if section.is_empty() or section == "display":
+		_apply_display()
+	if section.is_empty() or section == "sound":
+		_set_bus_volume("Master", get_value("sound", "master_volume"))
+		_set_bus_volume("Music", get_value("sound", "music_volume"))
+		_set_bus_volume("Effects", get_value("sound", "effects_volume"))
 
 
 func save() -> void:
@@ -134,8 +137,8 @@ func _validate() -> void:
 	_values.set_value("general", "mouse_sensitivity", clampf(_number("general", "mouse_sensitivity", 0.01), 0.001, 0.1))
 	_values.set_value("general", "invert_y", bool(_values.get_value("general", "invert_y", false)))
 	_values.set_value("general", "allow_session_joining", bool(_values.get_value("general", "allow_session_joining", true)))
-	var visibility := str(_values.get_value("general", "session_visibility", "private"))
-	_values.set_value("general", "session_visibility", visibility if visibility in ["private", "public"] else "private")
+	var visibility := str(_values.get_value("general", "session_visibility", "friends"))
+	_values.set_value("general", "session_visibility", visibility if visibility in ["friends", "public"] else "friends")
 
 	var mode := str(_values.get_value("display", "window_mode", "windowed"))
 	_values.set_value("display", "window_mode", mode if mode in WINDOW_MODES else "windowed")
@@ -154,7 +157,7 @@ func _number(section: String, key: String, fallback: float) -> float:
 
 
 func _apply_display() -> void:
-	if DisplayServer.get_name() == "headless":
+	if DisplayServer.get_name() == "headless" or Engine.is_embedded_in_editor():
 		return
 
 	var mode: String = get_value("display", "window_mode")
