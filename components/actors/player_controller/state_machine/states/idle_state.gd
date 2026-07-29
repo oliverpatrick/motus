@@ -1,0 +1,10 @@
+extends LocomotionState
+
+
+func physics_update(input: InputResource, delta: float) -> StringName:
+	if not player.is_on_floor():
+		return &"Fall"
+	if input.jump_pressed:
+		return &"Jump"
+	movement.stop(delta)
+	return grounded_state(input)
