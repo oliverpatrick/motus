@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://bpy0kien6vspn"]
+
+[ext_resource type="Script" uid="uid://ca20xbdarv1m2" path="res://scenes/ui/main_menu.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://d22au3al51ous" path="res://scenes/ui/menu_button.tscn" id="2_button"]
+
+[node name="MainMenu" type="Control" unique_id=764828352]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Center" type="VBoxContainer" parent="." unique_id=73324827]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -225.0
+offset_right = 180.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="Title" type="Label" parent="Center" unique_id=1699646320]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.73, 0.08, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.09, 0.01, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 86
+text = "MOTUS"
+horizontal_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="Center" unique_id=821134912]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Center/PanelContainer" unique_id=894506922]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 16
+
+[node name="MenuButtons" type="VBoxContainer" parent="Center/PanelContainer/MarginContainer" unique_id=2046301321]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="NewGame" parent="Center/PanelContainer/MarginContainer/MenuButtons" unique_id=1533371992 instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_top = NodePath("../Credits")
+focus_neighbor_bottom = NodePath("../LoadGame")
+text = "NEW GAME"
+
+[node name="LoadGame" parent="Center/PanelContainer/MarginContainer/MenuButtons" unique_id=1305385780 instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_top = NodePath("../NewGame")
+focus_neighbor_bottom = NodePath("../Multiplayer")
+text = "LOAD GAME"
+
+[node name="Multiplayer" parent="Center/PanelContainer/MarginContainer/MenuButtons" unique_id=1153385512 instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_top = NodePath("../LoadGame")
+focus_neighbor_bottom = NodePath("../Options")
+text = "MULTIPLAYER"
+
+[node name="Options" parent="Center/PanelContainer/MarginContainer/MenuButtons" unique_id=584142485 instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_top = NodePath("../Multiplayer")
+focus_neighbor_bottom = NodePath("../Credits")
+text = "OPTIONS"
+
+[node name="Credits" parent="Center/PanelContainer/MarginContainer/MenuButtons" unique_id=1198615519 instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_top = NodePath("../Options")
+focus_neighbor_bottom = NodePath("../NewGame")
+text = "CREDITS"
+
+[node name="OnlineStatus" type="Label" parent="." unique_id=831791401]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -42.0
+offset_right = 224.0
+offset_bottom = -18.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.72, 0.72, 0.67, 1)
+theme_override_font_sizes/font_size = 16
+text = "[OnlineStatus]"
+
+[node name="VersionLabel" type="Label" parent="." unique_id=759507763]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -224.0
+offset_top = -42.0
+offset_right = -24.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.72, 0.72, 0.67, 1)
+theme_override_font_sizes/font_size = 16
+text = "Version [versionNumber]"
+horizontal_alignment = 2
+
+[connection signal="pressed" from="Center/PanelContainer/MarginContainer/MenuButtons/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="Center/PanelContainer/MarginContainer/MenuButtons/LoadGame" to="." method="_on_load_game_pressed"]
+[connection signal="pressed" from="Center/PanelContainer/MarginContainer/MenuButtons/Multiplayer" to="." method="_on_multiplayer_pressed"]
+[connection signal="pressed" from="Center/PanelContainer/MarginContainer/MenuButtons/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Center/PanelContainer/MarginContainer/MenuButtons/Credits" to="." method="_on_credits_pressed"]

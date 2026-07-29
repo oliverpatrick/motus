@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://d22au3al51ous"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_normal"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+
+[sub_resource type="Gradient" id="Gradient_selection"]
+offsets = PackedFloat32Array(0, 0.18, 0.82, 1)
+colors = PackedColorArray(0.37, 0.25, 0.01, 1, 0.96, 0.7, 0.04, 1, 1, 0.82, 0.12, 1, 0.37, 0.25, 0.01, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture_selection"]
+gradient = SubResource("Gradient_selection")
+width = 360
+height = 54
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_selection"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+texture = SubResource("GradientTexture_selection")
+
+[node name="MenuButton" type="Button" unique_id=147613860]
+custom_minimum_size = Vector2(360, 30)
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.86, 1)
+theme_override_colors/font_focus_color = Color(0.06, 0.055, 0.04, 1)
+theme_override_colors/font_pressed_color = Color(0.06, 0.055, 0.04, 1)
+theme_override_colors/font_hover_color = Color(0.06, 0.055, 0.04, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxEmpty_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_selection")
+theme_override_styles/hover = SubResource("StyleBoxTexture_selection")
+theme_override_styles/focus = SubResource("StyleBoxTexture_selection")
+text = "MENU ITEM"
