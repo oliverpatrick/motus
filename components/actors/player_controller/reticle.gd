@@ -10,10 +10,13 @@ extends CenterContainer
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	if PLAYER_CONTROLLER == null:
+		PLAYER_CONTROLLER = owner
+	set_process(is_multiplayer_authority())
 	RETICLE_LINES = get_children()
 	queue_redraw()
 
-func _process(delta):
+func _process(_delta):
 	adjust_reticle_lines()
 	
 	#Global.debug.add_property("Reticle Color",Color(DOT_COLOR),4)

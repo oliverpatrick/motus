@@ -1,27 +1,43 @@
 [gd_scene format=3 uid="uid://vtgrfuk754xo"]
 
-[ext_resource type="Script" uid="uid://346k2v5etwq5" path="res://scripts/game.gd" id="1_8t0sh"]
-[ext_resource type="PackedScene" path="res://scenes/ui/ui_connection.tscn" id="2_qcgpo"]
+[ext_resource type="PackedScene" path="res://scenes/networking/multiplayer_session.tscn" id="1_session"]
+[ext_resource type="Script" uid="uid://dy0uogm1s5jty" path="res://scripts/networking/test_level_session_start.gd" id="2_start"]
 [ext_resource type="Material" uid="uid://cj5wa6t2yv2vs" path="res://assets/materials/prototype_blue.tres" id="4_oinxc"]
 [ext_resource type="PackedScene" uid="uid://d0fe524vdi8xl" path="res://scenes/assets/wall.tscn" id="5_kabm4"]
 [ext_resource type="Material" uid="uid://cjw4j7v4yxfej" path="res://assets/materials/prototype_light.tres" id="6_ni3gm"]
 [ext_resource type="PackedScene" uid="uid://b7jd2pv0qghya" path="res://scenes/assets/stairs.tscn" id="7_ogwie"]
 [ext_resource type="PackedScene" uid="uid://bx1ffpfuxs70d" path="res://scenes/assets/box.tscn" id="8_wt0sm"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2k8tu"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_7kptp"]
+sky_material = SubResource("ProceduralSkyMaterial_2k8tu")
+
+[sub_resource type="Environment" id="Environment_4li0m"]
+background_mode = 2
+sky = SubResource("Sky_7kptp")
+glow_enabled = true
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d2f2b"]
 albedo_color = Color(0.44000003, 0.4766667, 0.55, 1)
 
-[node name="TestBench" type="Node3D" unique_id=449485325]
+[node name="TestLevel" type="Node3D" unique_id=449485325]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2046295860]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2074262985]
+environment = SubResource("Environment_4li0m")
 
 [node name="Game" type="Node3D" parent="." unique_id=929947319]
-script = ExtResource("1_8t0sh")
 
-[node name="Players" type="Node3D" parent="Game" unique_id=769038307]
+[node name="SessionStart" type="Node" parent="Game" unique_id=1143248297]
+script = ExtResource("2_start")
 
-[node name="SpawnPoint" type="Marker3D" parent="Game" unique_id=1040756602]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -4.178607, 9.536743e-07, 9.25816)
-
-[node name="UIConnection" parent="." unique_id=762947353 instance=ExtResource("2_qcgpo")]
+[node name="MultiplayerSession" parent="Game" unique_id=1252451748 instance=ExtResource("1_session")]
 
 [node name="World" type="Node3D" parent="." unique_id=8375853]
 
@@ -243,5 +259,3 @@ size = Vector3(3, 2, 2)
 [node name="SceneCamera" type="Camera3D" parent="." unique_id=1354400480]
 transform = Transform3D(0.68850654, -0.2657742, 0.67477614, 7.0627095e-09, 0.93043035, 0.36646876, -0.7252302, -0.25231612, 0.64060736, 15.108054, 8.037891, 15.645867)
 fov = 40.0
-
-[editable path="UIConnection"]

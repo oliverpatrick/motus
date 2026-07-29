@@ -1,0 +1,332 @@
+[gd_scene format=3 uid="uid://52shdv5slthw"]
+
+[ext_resource type="Script" uid="uid://8fc65s8pr3a5" path="res://scenes/ui/options_menu.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleValue"]
+bg_color = Color(0.16, 0.16, 0.15, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.34, 0.34, 0.31, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleFocus"]
+bg_color = Color(0.96, 0.7, 0.04, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84, 0.14, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="OptionsMenu" type="Control" unique_id=735925646]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+theme_override_font_sizes/font_size = 16
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=1405232768]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.25490198)
+
+[node name="Layout" type="PanelContainer" parent="." unique_id=939279245]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Layout" unique_id=2087801526]
+layout_mode = 2
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="Layout/Margin" unique_id=153537428]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TabsMargin" type="MarginContainer" parent="Layout/Margin/Content" unique_id=1084524976]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+
+[node name="Tabs" type="TabBar" parent="Layout/Margin/Content/TabsMargin" unique_id=866024486]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/tab_separation = 10
+theme_override_font_sizes/font_size = 16
+current_tab = 0
+tab_count = 4
+tab_0/title = "GENERAL"
+tab_1/title = "DISPLAY"
+tab_2/title = "SOUND"
+tab_3/title = "CONTROLS"
+
+[node name="PageMargin" type="MarginContainer" parent="Layout/Margin/Content" unique_id=1248005202]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+
+[node name="Pages" type="Control" parent="Layout/Margin/Content/PageMargin" unique_id=856880874]
+custom_minimum_size = Vector2(0, 410)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GeneralPage" type="GridContainer" parent="Layout/Margin/Content/PageMargin/Pages" unique_id=693817993]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 18
+columns = 2
+
+[node name="FovLabel" type="Label" parent="Layout/Margin/Content/PageMargin/Pages/GeneralPage" unique_id=927309286]
+layout_mode = 2
+text = "FIELD OF VIEW"
+
+[node name="FieldOfView" type="SpinBox" parent="Layout/Margin/Content/PageMargin/Pages/GeneralPage" unique_id=1294068839]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+min_value = 60.0
+max_value = 110.0
+value = 75.0
+
+[node name="MaxFpsLabel" type="Label" parent="Layout/Margin/Content/PageMargin/Pages/GeneralPage" unique_id=1704330503]
+layout_mode = 2
+text = "MAXIMUM FPS"
+
+[node name="MaxFps" type="SpinBox" parent="Layout/Margin/Content/PageMargin/Pages/GeneralPage" unique_id=645248917]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+min_value = 30.0
+max_value = 240.0
+step = 10.0
+value = 120.0
+
+[node name="DisplayPage" type="GridContainer" parent="Layout/Margin/Content/PageMargin/Pages" unique_id=1646651637]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 18
+columns = 2
+
+[node name="WindowModeLabel" type="Label" parent="Layout/Margin/Content/PageMargin/Pages/DisplayPage" unique_id=47799290]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "WINDOW MODE"
+
+[node name="WindowMode" type="OptionButton" parent="Layout/Margin/Content/PageMargin/Pages/DisplayPage" unique_id=1796484906]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_focus_color = Color(0.04, 0.04, 0.03, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleValue")
+theme_override_styles/focus = SubResource("StyleFocus")
+
+[node name="ResolutionLabel" type="Label" parent="Layout/Margin/Content/PageMargin/Pages/DisplayPage" unique_id=1606449899]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "RESOLUTION"
+
+[node name="Resolution" type="OptionButton" parent="Layout/Margin/Content/PageMargin/Pages/DisplayPage" unique_id=2141181124]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_focus_color = Color(0.04, 0.04, 0.03, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleValue")
+theme_override_styles/focus = SubResource("StyleFocus")
+
+[node name="VsyncLabel" type="Label" parent="Layout/Margin/Content/PageMargin/Pages/DisplayPage" unique_id=1161978699]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "VERTICAL SYNC"
+
+[node name="Vsync" type="CheckButton" parent="Layout/Margin/Content/PageMargin/Pages/DisplayPage" unique_id=274247897]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(1, 0.82, 0.15, 1)
+theme_override_font_sizes/font_size = 16
+text = "ENABLED"
+
+[node name="SoundPage" type="GridContainer" parent="Layout/Margin/Content/PageMargin/Pages" unique_id=1854745947]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 22
+columns = 2
+
+[node name="MasterLabel" type="Label" parent="Layout/Margin/Content/PageMargin/Pages/SoundPage" unique_id=208693247]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "MASTER VOLUME"
+
+[node name="MasterVolume" type="HSlider" parent="Layout/Margin/Content/PageMargin/Pages/SoundPage" unique_id=945562617]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+value = 100.0
+
+[node name="MusicLabel" type="Label" parent="Layout/Margin/Content/PageMargin/Pages/SoundPage" unique_id=47623121]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "MUSIC VOLUME"
+
+[node name="MusicVolume" type="HSlider" parent="Layout/Margin/Content/PageMargin/Pages/SoundPage" unique_id=1000299182]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+value = 70.0
+
+[node name="EffectsLabel" type="Label" parent="Layout/Margin/Content/PageMargin/Pages/SoundPage" unique_id=198180067]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "EFFECTS VOLUME"
+
+[node name="EffectsVolume" type="HSlider" parent="Layout/Margin/Content/PageMargin/Pages/SoundPage" unique_id=600222096]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+value = 100.0
+
+[node name="ControlsPage" type="ScrollContainer" parent="Layout/Margin/Content/PageMargin/Pages" unique_id=436563794]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Bindings" type="GridContainer" parent="Layout/Margin/Content/PageMargin/Pages/ControlsPage"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="SensitivityLabel" type="Label" parent="Layout/Margin/Content/PageMargin/Pages/GeneralPage" unique_id=768953323]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "MOUSE SENSITIVITY"
+
+[node name="MouseSensitivity" type="HSlider" parent="Layout/Margin/Content/PageMargin/Pages/GeneralPage" unique_id=1095337073]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+min_value = 0.001
+max_value = 0.1
+step = 0.001
+value = 0.009999999999999998
+
+[node name="InvertLabel" type="Label" parent="Layout/Margin/Content/PageMargin/Pages/GeneralPage" unique_id=1680980427]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "INVERT VERTICAL LOOK"
+
+[node name="InvertY" type="CheckButton" parent="Layout/Margin/Content/PageMargin/Pages/GeneralPage" unique_id=1762819881]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(1, 0.82, 0.15, 1)
+theme_override_font_sizes/font_size = 16
+text = "ENABLED"
+
+[node name="AllowJoiningLabel" type="Label" parent="Layout/Margin/Content/PageMargin/Pages/GeneralPage"]
+layout_mode = 2
+text = "ALLOW SESSION JOINING"
+
+[node name="AllowSessionJoining" type="CheckButton" parent="Layout/Margin/Content/PageMargin/Pages/GeneralPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+text = "ENABLED"
+
+[node name="VisibilityLabel" type="Label" parent="Layout/Margin/Content/PageMargin/Pages/GeneralPage"]
+layout_mode = 2
+text = "SESSION VISIBILITY"
+
+[node name="SessionVisibility" type="OptionButton" parent="Layout/Margin/Content/PageMargin/Pages/GeneralPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+
+[node name="FooterMargin" type="MarginContainer" parent="Layout/Margin/Content" unique_id=1517074911]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+
+[node name="Actions" type="HBoxContainer" parent="Layout/Margin/Content/FooterMargin" unique_id=369898466]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Accept" type="Button" parent="Layout/Margin/Content/FooterMargin/Actions" unique_id=728579991]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 46)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0.04, 0.04, 0.03, 1)
+theme_override_styles/normal = SubResource("StyleValue")
+theme_override_styles/focus = SubResource("StyleFocus")
+text = "ACCEPT"
+
+[node name="Defaults" type="Button" parent="Layout/Margin/Content/FooterMargin/Actions" unique_id=1874852897]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 46)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0.04, 0.04, 0.03, 1)
+theme_override_styles/normal = SubResource("StyleValue")
+theme_override_styles/focus = SubResource("StyleFocus")
+text = "RESTORE DEFAULTS"
+
+[node name="Back" type="Button" parent="Layout/Margin/Content/FooterMargin/Actions" unique_id=1736662306]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 46)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0.04, 0.04, 0.03, 1)
+theme_override_styles/normal = SubResource("StyleValue")
+theme_override_styles/focus = SubResource("StyleFocus")
+text = "BACK"

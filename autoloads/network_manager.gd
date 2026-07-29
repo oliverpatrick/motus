@@ -1,12 +1,79 @@
-class_name NetworkManager
 extends Node
-sssdw
 
-# Called when the node enters the scene tree for the first time.
+signal session_started(info: Dictionary)
+signal session_joined(info: Dictionary)
+signal session_left
+signal sessions_updated(sessions: Array)
+signal session_error(message: String)
+
+var transport_name := "Offline"
+var session_info := {}
+var is_session_active := false
+var steam_available := false
+var _transport: Node
+var _steam := SteamNetworking.new()
+var _enet := ENetNetworking.new()
+
+
 func _ready() -> void:
-	pass # Replace with function body.
+	add_child(_steam)
+	add_child(_enet)
+	steam_available = _steam.available()
+	for transport in [_steam, _enet]:
+		transport.session_started.connect(_on_session_started)
+		transport.session_joined.connect(_on_session_joined)
+		transport.session_left.connect(_on_session_left)
+		transport.session_error.connect(session_error.emit)
+	_steam.sessions_updated.connect(sessions_updated.emit)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func host_session(visibility := "private") -> Error:
+	_transport = _steam if steam_available else _enet
+	return _transport.host(visibility)
+
+
+func join_session(session_id: String) -> Error:
+	_transport = _steam if steam_available else _enet
+	return _transport.join(session_id)
+
+
+func leave_session() -> void:
+	if _transport:
+		_transport.leave()
+	else:
+		_on_session_left()
+
+
+func refresh_sessions() -> void:
+	if steam_available:
+		_steam.refresh_sessions()
+	else:
+		sessions_updated.emit([])
+
+
+func invite_friends() -> void:
+	if steam_available and _transport == _steam:
+		_steam.invite_friends()
+
+
+func _on_session_started(info: Dictionary) -> void:
+	_set_session(info)
+	session_started.emit(info)
+
+
+func _on_session_joined(info: Dictionary) -> void:
+	_set_session(info)
+	session_joined.emit(info)
+
+
+func _set_session(info: Dictionary) -> void:
+	session_info = info
+	transport_name = info.get("transport", "Offline")
+	is_session_active = true
+
+
+func _on_session_left() -> void:
+	transport_name = "Offline"
+	session_info = {}
+	is_session_active = false
+	session_left.emit()

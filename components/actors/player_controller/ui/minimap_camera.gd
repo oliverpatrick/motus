@@ -6,7 +6,7 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	global_position = Vector3(
 		player.global_position.x,
 		50.0,
