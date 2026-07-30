@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://vfx0c7a8avyc"]
+
+[ext_resource type="Script" uid="uid://cgaeerrot1feq" path="res://components/animation/player_animation_component.gd" id="1_owc71"]
+
+[node name="AnimationComponent" type="Node" unique_id=1935292873 node_paths=PackedStringArray("movement", "state_machine", "stamina", "animation_tree")]
+script = ExtResource("1_owc71")
+movement = NodePath("")
+state_machine = NodePath("")
+stamina = NodePath("")
+animation_tree = NodePath("")

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://k2bdobcyt1jm"]
+
+[ext_resource type="Script" uid="uid://leqn1q0obhog" path="res://components/gameplay/equipment/equipment_component.gd" id="1_byic8"]
+[ext_resource type="Script" uid="uid://bwtssjojmqk2j" path="res://components/gameplay/equipment/weapon_definition.gd" id="2_dnwhx"]
+
+[sub_resource type="Resource" id="WeaponDefinition_unarmed"]
+resource_local_to_scene = true
+script = ExtResource("2_dnwhx")
+display_name = "Unarmed"
+
+[sub_resource type="Resource" id="WeaponDefinition_melee"]
+resource_local_to_scene = true
+script = ExtResource("2_dnwhx")
+category = 1
+display_name = "Melee"
+
+[sub_resource type="Resource" id="WeaponDefinition_handgun"]
+resource_local_to_scene = true
+script = ExtResource("2_dnwhx")
+category = 2
+display_name = "Handgun"
+
+[sub_resource type="Resource" id="WeaponDefinition_submachine_gun"]
+resource_local_to_scene = true
+script = ExtResource("2_dnwhx")
+category = 3
+display_name = "Submachine Gun"
+
+[sub_resource type="Resource" id="WeaponDefinition_assault_rifle"]
+resource_local_to_scene = true
+script = ExtResource("2_dnwhx")
+category = 4
+display_name = "Assault Rifle"
+
+[sub_resource type="Resource" id="WeaponDefinition_shotgun"]
+resource_local_to_scene = true
+script = ExtResource("2_dnwhx")
+category = 5
+display_name = "Shotgun"
+
+[sub_resource type="Resource" id="WeaponDefinition_special"]
+resource_local_to_scene = true
+script = ExtResource("2_dnwhx")
+category = 6
+display_name = "Special"
+
+[sub_resource type="Resource" id="WeaponDefinition_throwable"]
+resource_local_to_scene = true
+script = ExtResource("2_dnwhx")
+category = 7
+display_name = "Throwable"
+
+[node name="EquipmentComponent" type="Node" unique_id=1836713165]
+script = ExtResource("1_byic8")
+slots = Array[ExtResource("2_dnwhx")]([SubResource("WeaponDefinition_unarmed"), SubResource("WeaponDefinition_melee"), SubResource("WeaponDefinition_handgun"), SubResource("WeaponDefinition_submachine_gun"), SubResource("WeaponDefinition_assault_rifle"), SubResource("WeaponDefinition_shotgun"), SubResource("WeaponDefinition_special"), SubResource("WeaponDefinition_throwable")])

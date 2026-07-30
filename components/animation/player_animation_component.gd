@@ -29,6 +29,7 @@ var is_punching := false
 var is_drinking := false
 var _next_punch := 0
 var _idle_elapsed := 0.0
+var _idle_look_remaining := 0.0
 
 
 func _ready() -> void:
@@ -86,9 +87,16 @@ func _update_idle_animations(delta: float) -> void:
 	var tired := idle and stamina.is_exhausted()
 	if not idle or tired:
 		_idle_elapsed = 0.0
+		_idle_look_remaining = 0.0
+	elif _idle_look_remaining > 0.0:
+		_idle_look_remaining = maxf(_idle_look_remaining - delta, 0.0)
+		if is_zero_approx(_idle_look_remaining):
+			_idle_elapsed = 0.0
 	else:
 		_idle_elapsed += delta
-	animation_tree["parameters/IdleLook/blend_amount"] = 1.0 if idle and not tired and _idle_elapsed >= idle_look_delay else 0.0
+		if _idle_elapsed >= idle_look_delay:
+			_idle_look_remaining = animation_tree.get_animation(&"Idle_LookAround").length
+	animation_tree["parameters/IdleLook/blend_amount"] = 1.0 if _idle_look_remaining > 0.0 else 0.0
 	animation_tree["parameters/IdleTired/blend_amount"] = 1.0 if tired else 0.0
 
 

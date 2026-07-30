@@ -33,4 +33,6 @@ func _make_player(peer_id: int) -> Node:
 func remove_player(peer_id: int) -> void:
 	var player := %Players.get_node_or_null(str(peer_id))
 	if player:
+		var player_name: String = player.display_name if not player.display_name.is_empty() else "Player %s" % peer_id
+		NetworkManager.notify_session("%s left" % player_name)
 		player.queue_free()

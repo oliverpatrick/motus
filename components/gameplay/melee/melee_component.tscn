@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bsvvb3mava8p0"]
+
+[ext_resource type="Script" uid="uid://cxhf4wqjxi1dk" path="res://components/gameplay/punch/punch_component.gd" id="1_if1dw"]
+
+[node name="PunchComponent" type="Node" unique_id=1813354014 node_paths=PackedStringArray("animation", "health", "left_fist", "right_fist")]
+script = ExtResource("1_if1dw")
+animation = NodePath("")
+health = NodePath("")
+left_fist = NodePath("")
+right_fist = NodePath("")

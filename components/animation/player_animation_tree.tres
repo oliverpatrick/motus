@@ -2,6 +2,17 @@
 
 [ext_resource type="AnimationNodeStateMachine" uid="uid://h2jxgb0igfs4" path="res://components/animation/locomotion_animation_tree.tres" id="1_locomotion"]
 
+[sub_resource type="AnimationNodeOneShot" id="OneShot_drink"]
+filter_enabled = true
+filters = ["%GeneralSkeleton:Chest", "%GeneralSkeleton:Head", "%GeneralSkeleton:LeftHand", "%GeneralSkeleton:LeftLowerArm", "%GeneralSkeleton:LeftShoulder", "%GeneralSkeleton:LeftUpperArm", "%GeneralSkeleton:Neck", "%GeneralSkeleton:RightHand", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightShoulder", "%GeneralSkeleton:RightUpperArm", "%GeneralSkeleton:UpperChest"]
+fadein_time = 0.12
+fadeout_time = 0.12
+autorestart = true
+autorestart_delay = 0.0
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_drink"]
+animation = &"Drink"
+
 [sub_resource type="AnimationNodeOneShot" id="OneShot_hit_chest"]
 filter_enabled = true
 filters = ["%GeneralSkeleton:Chest", "%GeneralSkeleton:Head", "%GeneralSkeleton:LeftHand", "%GeneralSkeleton:LeftLowerArm", "%GeneralSkeleton:LeftShoulder", "%GeneralSkeleton:LeftUpperArm", "%GeneralSkeleton:Neck", "%GeneralSkeleton:RightHand", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightShoulder", "%GeneralSkeleton:RightUpperArm", "%GeneralSkeleton:UpperChest"]
@@ -19,6 +30,16 @@ fadeout_time = 0.1
 
 [sub_resource type="AnimationNodeAnimation" id="Animation_hit_head"]
 animation = &"Hit_Head"
+
+[sub_resource type="AnimationNodeBlend2" id="Blend_idle_look"]
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_idle_look"]
+animation = &"Idle_LookAround"
+
+[sub_resource type="AnimationNodeBlend2" id="Blend_idle_tired"]
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_idle_tired"]
+animation = &"Idle_Tired"
 
 [sub_resource type="AnimationNodeOneShot" id="OneShot_cross"]
 filter_enabled = true
@@ -41,27 +62,6 @@ fadeout_time = 0.12
 animation = &"Punch_Jab"
 
 [sub_resource type="AnimationNodeTimeScale" id="TimeScale_punch_jab"]
-
-[sub_resource type="AnimationNodeBlend2" id="Blend_idle_look"]
-
-[sub_resource type="AnimationNodeAnimation" id="Animation_idle_look"]
-animation = &"Idle_LookAround"
-
-[sub_resource type="AnimationNodeBlend2" id="Blend_idle_tired"]
-
-[sub_resource type="AnimationNodeAnimation" id="Animation_idle_tired"]
-animation = &"Idle_Tired"
-
-[sub_resource type="AnimationNodeOneShot" id="OneShot_drink"]
-autorestart = true
-autorestart_delay = 0.0
-filter_enabled = true
-filters = ["%GeneralSkeleton:Chest", "%GeneralSkeleton:Head", "%GeneralSkeleton:LeftHand", "%GeneralSkeleton:LeftLowerArm", "%GeneralSkeleton:LeftShoulder", "%GeneralSkeleton:LeftUpperArm", "%GeneralSkeleton:Neck", "%GeneralSkeleton:RightHand", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightShoulder", "%GeneralSkeleton:RightUpperArm", "%GeneralSkeleton:UpperChest"]
-fadein_time = 0.12
-fadeout_time = 0.12
-
-[sub_resource type="AnimationNodeAnimation" id="Animation_drink"]
-animation = &"Drink"
 
 [resource]
 graph_offset = Vector2(-500, -80)

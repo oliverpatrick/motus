@@ -1,0 +1,211 @@
+[gd_scene format=3 uid="uid://bk1s1ds4knvge"]
+
+[ext_resource type="Script" uid="uid://dk4syd1ijidkl" path="res://components/actors/player_controller/ui/player_hud.gd" id="1_5f5u1"]
+[ext_resource type="PackedScene" path="res://components/actors/player_controller/ui/weapon_wheel.tscn" id="2_qwrca"]
+[ext_resource type="PackedScene" uid="uid://d4ashrnmnxm5o" path="res://scenes/ui/pause_menu.tscn" id="3_crroc"]
+[ext_resource type="Script" uid="uid://b3t8vgwat7up1" path="res://components/actors/player_controller/reticle.gd" id="4_spex6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_debug"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.02, 0.02, 0.02, 0.82)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_attribute_background"]
+bg_color = Color(0.08, 0.08, 0.08, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_fill"]
+bg_color = Color(0.85, 0.08, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamina_fill"]
+bg_color = Color(0.95, 0.75, 0.08, 1)
+
+[sub_resource type="Gradient" id="Gradient_f1ej7"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.6990476)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xyy1t"]
+gradient = SubResource("Gradient_f1ej7")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hbt8r"]
+
+[node name="PlayerHUD" type="Control" unique_id=304201666 node_paths=PackedStringArray("minimap_rect", "health", "stamina")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_5f5u1")
+minimap_rect = NodePath("MarginContainer/CircleClip/MinimapRect")
+health = NodePath("")
+stamina = NodePath("")
+
+[node name="DebugPanel" type="PanelContainer" parent="." unique_id=1795400208]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 456.0
+offset_bottom = 340.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_debug")
+
+[node name="DebugText" type="Label" parent="DebugPanel" unique_id=1438557013]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="WeaponWheel" parent="." unique_id=556696907 node_paths=PackedStringArray("equipment") instance=ExtResource("2_qwrca")]
+layout_mode = 1
+equipment = NodePath("")
+
+[node name="PauseMenu" parent="." unique_id=1412897021 node_paths=PackedStringArray("mouse_capture_component") instance=ExtResource("3_crroc")]
+layout_mode = 1
+mouse_capture_component = NodePath("")
+
+[node name="Erased" type="Label" parent="." unique_id=1236593739]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -50.0
+offset_right = 220.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0.16862746, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 64
+text = "ERASED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Notifications" type="VBoxContainer" parent="." unique_id=1143036242]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -150.0
+offset_right = -24.0
+offset_bottom = 150.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1499464715]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PlayerAttributes" type="VBoxContainer" parent="MarginContainer" unique_id=22605382]
+custom_minimum_size = Vector2(200, 36)
+custom_maximum_size = Vector2(400, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="HealthBar" type="ProgressBar" parent="MarginContainer/PlayerAttributes" unique_id=2026312735]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_attribute_background")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health_fill")
+show_percentage = false
+
+[node name="StaminaBar" type="ProgressBar" parent="MarginContainer/PlayerAttributes" unique_id=2052557811]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_attribute_background")
+theme_override_styles/fill = SubResource("StyleBoxFlat_stamina_fill")
+show_percentage = false
+
+[node name="CircleClip" type="TextureRect" parent="MarginContainer" unique_id=1750922558]
+clip_children = 2
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(256, 256)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+size_flags_stretch_ratio = 0.1
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_xyy1t")
+
+[node name="MinimapRect" type="TextureRect" parent="MarginContainer/CircleClip" unique_id=1866607862]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(256, 256)
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+size_flags_stretch_ratio = 0.1
+mouse_filter = 2
+texture = SubResource("PlaceholderTexture2D_hbt8r")
+
+[node name="Crosshair" type="Control" parent="." unique_id=353683162]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Reticle" type="CenterContainer" parent="Crosshair" unique_id=1435119532 node_paths=PackedStringArray("PLAYER_CONTROLLER")]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_spex6")
+PLAYER_CONTROLLER = NodePath("")
+RETICLE_DISTANCE = 10.0
+
+[node name="Top" type="Line2D" parent="Crosshair/Reticle" unique_id=559854019]
+points = PackedVector2Array(0, -5, 0, -15)
+width = 2.0
+
+[node name="Right" type="Line2D" parent="Crosshair/Reticle" unique_id=1022946588]
+points = PackedVector2Array(5, 0, 15, 0)
+width = 2.0
+
+[node name="Bottom" type="Line2D" parent="Crosshair/Reticle" unique_id=990922877]
+points = PackedVector2Array(0, 5, 0, 15)
+width = 2.0
+
+[node name="Left" type="Line2D" parent="Crosshair/Reticle" unique_id=73972565]
+points = PackedVector2Array(-5, 0, -15, 0)
+width = 2.0

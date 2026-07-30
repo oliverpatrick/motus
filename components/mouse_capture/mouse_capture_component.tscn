@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dgebyhbbkrgrr"]
+
+[ext_resource type="Script" uid="uid://bxb5pcso3pnx0" path="res://components/mouse_capture/mouse_capture_component.gd" id="1_au3v3"]
+
+[node name="MouseCaptureComponent" type="Node" unique_id=2044160536]
+script = ExtResource("1_au3v3")
