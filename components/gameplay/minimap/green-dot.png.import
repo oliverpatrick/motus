@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://67fnktv2qwr3"
-path="res://.godot/imported/white-dot.png-0c86887d5ac46454fc33d82f1fffa848.ctex"
+uid="uid://bidsuq8rt17c7"
+path="res://.godot/imported/green-dot.png-e4c0e1e6fc92b90f8593cc979cd39604.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://components/minimap/white-dot.png"
-dest_files=["res://.godot/imported/white-dot.png-0c86887d5ac46454fc33d82f1fffa848.ctex"]
+source_file="res://components/gameplay/minimap/green-dot.png"
+dest_files=["res://.godot/imported/green-dot.png-e4c0e1e6fc92b90f8593cc979cd39604.ctex"]
 
 [params]
 

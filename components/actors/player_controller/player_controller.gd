@@ -1,13 +1,17 @@
 class_name PlayerController extends CharacterBody3D
 
+const DRINKING_STATES := [&"Idle", &"Walk", &"Run"]
+
+@export_range(0.0, 100.0, 0.5) var healing_rate := 10.0
+
 @onready var input_component: InputComponent = $Components/InputComponent
 @onready var locomotion_state_machine: LocomotionStateMachine = $LocomotionStateMachine
 @onready var health: HealthComponent = $Components/HealthComponent
 @onready var stamina: StaminaComponent = $Components/StaminaComponent
-@onready var equipment: EquipmentComponent = $Components/EquipmentComponent
+@onready var equipment: EquipmentComponent = get_node_or_null("Components/EquipmentComponent") as EquipmentComponent
 @onready var animation_component: PlayerAnimationComponent = $Components/AnimationComponent
 @onready var player_hud = $Visuals/PlayerHUD
-@onready var weapon_wheel: WeaponWheel = $Visuals/PlayerHUD/WeaponWheel
+@onready var weapon_wheel: WeaponWheel = get_node_or_null("Visuals/PlayerHUD/WeaponWheel") as WeaponWheel
 @onready var player_tag: Node3D = $CharacterMesh/PlayerTag
 @onready var player_name_label: Label3D = $CharacterMesh/PlayerTag/Name
 
@@ -32,23 +36,36 @@ func _ready() -> void:
 	_spawn_transform = global_transform
 	if authority:
 		display_name = Steam.getPersonaName() if NetworkManager.steam_available else "Player %s" % multiplayer.get_unique_id()
+		_announce_join()
 	else:
 		player_name_label.text = display_name
-		_announce_join()
 
 
 func _physics_process(delta: float) -> void:
-	locomotion_state_machine.update(input_component.get_inputs(), delta)
+	if player_hud.is_pause_open():
+		if locomotion_state_machine.current_state_name == &"Death":
+			locomotion_state_machine.update(InputResource.new(), delta)
+		return
+	var input := input_component.get_inputs()
+	_update_drinking(input, delta)
+	locomotion_state_machine.update(input, delta)
+	if animation_component.is_drinking and locomotion_state_machine.current_state_name not in DRINKING_STATES:
+		animation_component.request_drinking(false)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("shoot") and equipment.selected_slot == 0 and not weapon_wheel.is_open and locomotion_state_machine.current_state_name != &"Death" and not animation_component.is_punching:
+	if equipment == null or weapon_wheel == null or player_hud.is_pause_open():
+		return
+	var weapon := equipment.selected_weapon()
+	if event.is_action_pressed("shoot") and weapon and weapon.category == 0 and not weapon_wheel.is_open and locomotion_state_machine.current_state_name not in [&"Sprint", &"Death"] and not animation_component.is_punching and not animation_component.is_drinking:
 		animation_component.request_punch()
 		get_viewport().set_input_as_handled()
 
 
 func begin_death() -> void:
 	if is_multiplayer_authority():
+		if animation_component.is_drinking:
+			animation_component.request_drinking(false)
 		player_hud.set_erased_visible(true)
 
 
@@ -61,14 +78,31 @@ func respawn() -> void:
 
 
 func _announce_join() -> void:
-	if is_multiplayer_authority() or _join_announced or display_name.is_empty():
+	if not is_multiplayer_authority() or get_multiplayer_authority() == 1 or _join_announced or display_name.is_empty():
 		return
 	_join_announced = true
-	NetworkManager.player_joined.emit(display_name)
+	NetworkManager.notify_session("%s joined" % display_name)
 
 
 func _on_health_died() -> void:
 	var shown_name := display_name if not display_name.is_empty() else "Player %s" % get_multiplayer_authority()
-	NetworkManager.player_died.emit(shown_name)
 	if is_multiplayer_authority():
+		NetworkManager.notify_session("%s was erased" % shown_name)
 		locomotion_state_machine.kill()
+
+
+func _update_drinking(input: InputResource, delta: float) -> void:
+	if not animation_component.is_drinking:
+		if Input.is_action_just_pressed("consumable") and locomotion_state_machine.current_state_name in DRINKING_STATES and not animation_component.is_punching and health.current < health.maximum:
+			animation_component.request_drinking(true)
+		else:
+			return
+	if not Input.is_action_pressed("consumable") or locomotion_state_machine.current_state_name not in DRINKING_STATES or health.current >= health.maximum:
+		animation_component.request_drinking(false)
+		return
+	input.jump_pressed = false
+	input.sprint_pressed = false
+	input.crouch_pressed = false
+	health.heal(healing_rate * delta)
+	if health.current >= health.maximum:
+		animation_component.request_drinking(false)

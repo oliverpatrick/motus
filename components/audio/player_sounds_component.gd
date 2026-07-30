@@ -16,6 +16,7 @@ const GROUND_STATES := [&"Idle", &"Walk", &"Run", &"Sprint", &"Crouch"]
 @onready var footsteps: AudioStreamPlayer = %Footsteps
 @onready var jump: AudioStreamPlayer3D = %Jump
 @onready var landing: AudioStreamPlayer3D = %Landing
+@onready var punch_impact: AudioStreamPlayer3D = %PunchImpact
 
 var _previous_state: StringName
 var _step_elapsed := 0.0
@@ -53,3 +54,10 @@ func _horizontal_speed() -> float:
 func _play_footstep() -> void:
 	if player.is_multiplayer_authority():
 		footsteps.play()
+
+
+@rpc("authority", "call_local", "unreliable")
+func play_damage(with_impact: bool) -> void:
+	jump.play()
+	if with_impact:
+		punch_impact.play()

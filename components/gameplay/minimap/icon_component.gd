@@ -9,5 +9,5 @@ func _ready() -> void:
 	if map_icon:
 		icon_sprite.texture = map_icon
 	else:
-		icon_sprite.texture = preload("res://components/minimap/white-dot.png")
+		icon_sprite.texture = preload("res://components/gameplay/minimap/white-dot.png")
 		icon_sprite.modulate = icon_color

@@ -6,6 +6,8 @@ signal closed
 func _ready() -> void:
 	%Tabs.set_tab_disabled(1, true)
 	%Refresh.pressed.connect(_network().refresh_sessions)
+	%JoinDirect.pressed.connect(_join_direct)
+	%Endpoint.text_submitted.connect(func(_text: String) -> void: _join_direct())
 	%Back.pressed.connect(_back)
 	_network().sessions_updated.connect(_show_sessions)
 	_network().session_joined.connect(func(_info: Dictionary) -> void: get_tree().change_scene_to_file("res://scenes/test_scenes/test_level.tscn"))
@@ -14,9 +16,11 @@ func _ready() -> void:
 
 func open() -> void:
 	show()
-	%Status.text = "ENET GAME DISCOVERY IS NOT AVAILABLE" if not _network().steam_available else "SEARCHING..."
+	%DirectJoin.visible = not _network().steam_available
+	%Refresh.visible = _network().steam_available
+	%Status.text = "ADDRESS:PORT" if not _network().steam_available else "SEARCHING..."
 	_network().refresh_sessions()
-	%Refresh.grab_focus.call_deferred()
+	(%Refresh if _network().steam_available else %Endpoint).grab_focus.call_deferred()
 
 func _show_sessions(sessions: Array) -> void:
 	for child in %LobbyList.get_children():
@@ -39,6 +43,13 @@ func _join(session_id: String) -> void:
 	var error: Error = _network().join_session(session_id)
 	if error != OK:
 		%Status.text = error_string(error)
+
+func _join_direct() -> void:
+	var endpoint: String = %Endpoint.text.strip_edges()
+	if ENetNetworking.parse_endpoint(endpoint).is_empty():
+		%Status.text = "ENTER AN ADDRESS AND PORT, E.G. localhost:9999"
+		return
+	_join(endpoint)
 
 func _back() -> void:
 	hide()

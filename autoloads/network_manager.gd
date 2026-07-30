@@ -5,8 +5,7 @@ signal session_joined(info: Dictionary)
 signal session_left
 signal sessions_updated(sessions: Array)
 signal session_error(message: String)
-signal player_joined(display_name: String)
-signal player_died(display_name: String)
+signal session_notification(message: String)
 
 var transport_name := "Offline"
 var session_info := {}
@@ -27,6 +26,8 @@ func _ready() -> void:
 		transport.session_left.connect(_on_session_left)
 		transport.session_error.connect(session_error.emit)
 	_steam.sessions_updated.connect(sessions_updated.emit)
+	multiplayer.server_disconnected.connect(_on_server_disconnected)
+	multiplayer.connection_failed.connect(_on_connection_failed)
 
 
 func host_session(visibility := "friends") -> Error:
@@ -64,6 +65,26 @@ func invite_friends() -> void:
 		_steam.invite_friends()
 
 
+func notify_session(message: String) -> void:
+	if not multiplayer.has_multiplayer_peer():
+		session_notification.emit(message)
+	elif multiplayer.is_server():
+		_broadcast_session_notification.rpc(message)
+	else:
+		_request_session_notification.rpc_id(1, message)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_session_notification(message: String) -> void:
+	if multiplayer.is_server():
+		_broadcast_session_notification.rpc(message)
+
+
+@rpc("authority", "call_local", "reliable")
+func _broadcast_session_notification(message: String) -> void:
+	session_notification.emit(message)
+
+
 func _on_session_started(info: Dictionary) -> void:
 	_set_session(info)
 	session_started.emit(info)
@@ -85,3 +106,18 @@ func _on_session_left() -> void:
 	session_info = {}
 	is_session_active = false
 	session_left.emit()
+
+
+func _on_server_disconnected() -> void:
+	_disconnect("Host disconnected")
+
+
+func _on_connection_failed() -> void:
+	_disconnect("Connection failed")
+
+
+func _disconnect(message: String) -> void:
+	if not is_session_active:
+		return
+	session_error.emit(message)
+	leave_session()

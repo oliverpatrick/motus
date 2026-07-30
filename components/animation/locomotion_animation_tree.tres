@@ -131,14 +131,14 @@ nodes/TimeScale/node = SubResource("TimeScale_locomotion")
 nodes/TimeScale/position = Vector2(220, 0)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"BlendSpace"]
 
-[sub_resource type="AnimationNodeAnimation" id="Animation_sprint"]
-animation = &"Sprint"
+[sub_resource type="AnimationNodeAnimation" id="Animation_punch_cross"]
+animation = &"Punch_Cross"
 
 [sub_resource type="AnimationNodeAnimation" id="Animation_punch_jab"]
 animation = &"Punch_Jab"
 
-[sub_resource type="AnimationNodeAnimation" id="Animation_punch_cross"]
-animation = &"Punch_Cross"
+[sub_resource type="AnimationNodeAnimation" id="Animation_sprint"]
+animation = &"Sprint"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="Transition"]
 xfade_time = 0.15

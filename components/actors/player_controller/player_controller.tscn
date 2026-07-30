@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://ckdy5r6vc4320" path="res://components/actors/player_controller/input/input_component.gd" id="5_ymree"]
 [ext_resource type="PackedScene" uid="uid://d4ashrnmnxm5o" path="res://scenes/ui/pause_menu.tscn" id="6_pause"]
 [ext_resource type="Script" uid="uid://bxb5pcso3pnx0" path="res://components/mouse_capture/mouse_capture_component.gd" id="7_mouse"]
-[ext_resource type="Script" uid="uid://ds17bldqeneb5" path="res://components/movement/movement_component.gd" id="8_movement"]
+[ext_resource type="Script" uid="uid://ds17bldqeneb5" path="res://components/gameplay/movement/movement_component.gd" id="8_movement"]
 [ext_resource type="Script" uid="uid://dbvbm3eht42iq" path="res://components/actors/player_controller/state_machine/locomotion_state_machine.gd" id="9_machine"]
 [ext_resource type="Script" uid="uid://ci5rropbpnsfp" path="res://components/actors/player_controller/state_machine/states/idle_state.gd" id="10_idle"]
 [ext_resource type="Script" uid="uid://c0f5mcqapt8bf" path="res://components/actors/player_controller/state_machine/states/walk_state.gd" id="11_walk"]
@@ -22,14 +22,25 @@
 [ext_resource type="AudioStream" uid="uid://cf8n7cvma40m0" path="res://sound/gamemaster_audio/voice_male_b_effort_jump_02.wav" id="18_jump_sound"]
 [ext_resource type="AudioStream" uid="uid://deeoy0wphad4v" path="res://sound/kenney_impact-sounds/Audio/impactSoft_medium_000.ogg" id="19_land_sound"]
 [ext_resource type="AnimationLibrary" uid="uid://gsgqry87hhkw" path="res://components/animation/locomotion_animation_library.tres" id="20_animation_library"]
-[ext_resource type="AnimationNodeStateMachine" uid="uid://h2jxgb0igfs4" path="res://components/animation/locomotion_animation_tree.tres" id="21_animation_tree"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://dry6j818wc1yl" path="res://components/animation/player_animation_tree.tres" id="21_animation_tree"]
 [ext_resource type="Script" uid="uid://cgaeerrot1feq" path="res://components/animation/player_animation_component.gd" id="22_animation_component"]
-[ext_resource type="Script" uid="uid://hfu5jrftfdw0" path="res://components/health/health_component.gd" id="23_health"]
-[ext_resource type="Script" uid="uid://dr00ml7x7vxie" path="res://components/stamina/stamina_component.gd" id="24_stamina"]
+[ext_resource type="Script" uid="uid://hfu5jrftfdw0" path="res://components/gameplay/health/health_component.gd" id="23_health"]
+[ext_resource type="Script" uid="uid://dr00ml7x7vxie" path="res://components/gameplay/stamina/stamina_component.gd" id="24_stamina"]
 [ext_resource type="Script" uid="uid://b0b3jn7pdtuvf" path="res://components/actors/player_controller/state_machine/states/death_state.gd" id="25_death"]
-[ext_resource type="Script" path="res://components/equipment/weapon_definition.gd" id="26_weapon_definition"]
-[ext_resource type="Script" path="res://components/equipment/equipment_component.gd" id="27_equipment"]
+[ext_resource type="Script" uid="uid://bwtssjojmqk2j" path="res://components/gameplay/equipment/weapon_definition.gd" id="26_weapon_definition"]
+[ext_resource type="Script" uid="uid://leqn1q0obhog" path="res://components/gameplay/equipment/equipment_component.gd" id="27_equipment"]
+[ext_resource type="Script" uid="uid://usdvefw7kty0" path="res://components/gameplay/hitbox/hitbox_component.gd" id="27_evf8b"]
 [ext_resource type="PackedScene" path="res://components/actors/player_controller/ui/weapon_wheel.tscn" id="28_weapon_wheel"]
+[ext_resource type="Script" uid="uid://dc5qm7voe6uli" path="res://components/gameplay/health/remote_health_bar.gd" id="29_remote_health"]
+[ext_resource type="Script" uid="uid://cxhf4wqjxi1dk" path="res://components/gameplay/punch/punch_component.gd" id="30_punch"]
+[ext_resource type="AudioStream" uid="uid://xde1yftakdr8" path="res://sound/kenney_impact-sounds/Audio/impactPlate_light_001.ogg" id="31_punch_impact"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8jcqr"]
+radius = 0.14
+height = 0.28
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_00w7x"]
+size = Vector3(0.5, 1, 0.35)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ydrpt"]
 resource_local_to_scene = true
@@ -38,9 +49,6 @@ height = 1.8
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_0qwk2"]
 radius = 0.1
-
-[sub_resource type="BoxMesh" id="BoxMesh_fp_dummy"]
-size = Vector3(0.5, 0.18, 0.8)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mvd8g"]
 resource_name = "M_Main"
@@ -297,19 +305,8 @@ roughness = 0.1
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bh8ci"]
 albedo_color = Color(0.013799987, 0.28151995, 0.46, 1)
 
-[sub_resource type="Gradient" id="Gradient_f1ej7"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.6990476)
-colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_xyy1t"]
-gradient = SubResource("Gradient_f1ej7")
-width = 256
-height = 256
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hbt8r"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_fist"]
+radius = 0.2
 
 [sub_resource type="Resource" id="WeaponDefinition_unarmed"]
 resource_local_to_scene = true
@@ -358,6 +355,36 @@ script = ExtResource("26_weapon_definition")
 category = 7
 display_name = "Throwable"
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_debug"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.02, 0.02, 0.02, 0.82)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_attribute_background"]
+bg_color = Color(0.08, 0.08, 0.08, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_fill"]
+bg_color = Color(0.85, 0.08, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamina_fill"]
+bg_color = Color(0.95, 0.75, 0.08, 1)
+
+[sub_resource type="Gradient" id="Gradient_f1ej7"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.6990476)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xyy1t"]
+gradient = SubResource("Gradient_f1ej7")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hbt8r"]
+
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_locomotion"]
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
@@ -389,25 +416,54 @@ properties/8/replication_mode = 2
 properties/9/path = NodePath("Components/EquipmentComponent:selected_slot")
 properties/9/spawn = true
 properties/9/replication_mode = 2
+properties/10/path = NodePath("Components/StaminaComponent:exhausted")
+properties/10/spawn = true
+properties/10/replication_mode = 2
 
 [node name="PlayerController" type="CharacterBody3D" unique_id=200425546 groups=["Player"]]
 floor_max_angle = 1.3089969
 floor_snap_length = 0.3
 script = ExtResource("1_u7vv4")
 
+[node name="HeadHitbox" type="Area3D" parent="." unique_id=1695742136 node_paths=PackedStringArray("health", "animation", "sounds")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.6841949, 0)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("27_evf8b")
+health = NodePath("../Components/HealthComponent")
+animation = NodePath("../Components/AnimationComponent")
+sounds = NodePath("../Components/SoundsComponent")
+reaction_animation = "Hit_Head"
+damage_multiplier = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadHitbox" unique_id=772067648]
+shape = SubResource("CapsuleShape3D_8jcqr")
+
+[node name="BodyHitbox" type="Area3D" parent="." unique_id=1242111541 node_paths=PackedStringArray("health", "animation", "sounds")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.007080078, 1.2075089, -0.013137818)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("27_evf8b")
+health = NodePath("../Components/HealthComponent")
+animation = NodePath("../Components/AnimationComponent")
+sounds = NodePath("../Components/SoundsComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BodyHitbox" unique_id=822198019]
+shape = SubResource("BoxShape3D_00w7x")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1716032005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_ydrpt")
 
-[node name="CameraController" type="Node3D" parent="." unique_id=1995425042 node_paths=PackedStringArray("player_body", "camera_pivot", "third_person_camera", "first_person_camera", "character_mesh", "first_person_mesh", "mouse_capture_component", "weapon_wheel")]
+[node name="CameraController" type="Node3D" parent="." unique_id=1995425042 node_paths=PackedStringArray("player_body", "camera_pivot", "first_person_head", "third_person_camera", "first_person_camera", "character_mesh", "mouse_capture_component", "weapon_wheel")]
 top_level = true
 script = ExtResource("2_ow3rq")
 player_body = NodePath("..")
 camera_pivot = NodePath("CameraPivot")
+first_person_head = NodePath("Head")
 third_person_camera = NodePath("CameraPivot/SpringArmTarget/Camera")
-first_person_camera = NodePath("CameraPivot/FirstPersonCamera")
+first_person_camera = NodePath("Head/FirstPersonCamera")
 character_mesh = NodePath("../CharacterMesh")
-first_person_mesh = NodePath("CameraPivot/FirstPersonCamera/FirstPersonDummy")
 mouse_capture_component = NodePath("../Components/MouseCaptureComponent")
 weapon_wheel = NodePath("../Visuals/PlayerHUD/WeaponWheel")
 
@@ -425,12 +481,10 @@ transform = Transform3D(1, -1.7763568e-15, 7.1054274e-15, 0, 1.0000001, 0, 0, 0,
 transform = Transform3D(1, 1.7763566e-15, -7.105426e-15, 0, 0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 0.3, 0, 0)
 fov = 40.0
 
-[node name="FirstPersonCamera" type="Camera3D" parent="CameraController/CameraPivot" unique_id=1410231826]
-top_level = true
+[node name="Head" type="Node3D" parent="CameraController" unique_id=311470029]
 
-[node name="FirstPersonDummy" type="MeshInstance3D" parent="CameraController/CameraPivot/FirstPersonCamera" unique_id=1098080944]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.3, -0.65)
-mesh = SubResource("BoxMesh_fp_dummy")
+[node name="FirstPersonCamera" type="Camera3D" parent="CameraController/Head" unique_id=1410231826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15)
 
 [node name="CharacterMesh" type="Node3D" parent="." unique_id=1953196709]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
@@ -443,9 +497,28 @@ libraries/ = ExtResource("20_animation_library")
 root_node = NodePath("../..")
 tree_root = ExtResource("21_animation_tree")
 anim_player = NodePath("../AnimationPlayer")
-parameters/Crouch/blend_position = Vector2(0, 0)
-parameters/Locomotion/BlendSpace/blend_position = Vector2(0, 0)
-parameters/Locomotion/TimeScale/scale = 1.0
+parameters/Locomotion/Crouch/blend_position = Vector2(0, 0)
+parameters/Locomotion/Locomotion/BlendSpace/blend_position = Vector2(0, 0)
+parameters/Locomotion/Locomotion/TimeScale/scale = 1.0
+parameters/IdleLook/blend_amount = 0.0
+parameters/IdleTired/blend_amount = 0.0
+parameters/Drink/active = false
+parameters/Drink/internal_active = false
+parameters/Drink/request = 0
+parameters/PunchJabSpeed/scale = 2.0
+parameters/PunchJab/active = false
+parameters/PunchJab/internal_active = false
+parameters/PunchJab/request = 0
+parameters/PunchCrossSpeed/scale = 2.0
+parameters/PunchCross/active = false
+parameters/PunchCross/internal_active = false
+parameters/PunchCross/request = 0
+parameters/HitChest/active = false
+parameters/HitChest/internal_active = false
+parameters/HitChest/request = 0
+parameters/HitHead/active = false
+parameters/HitHead/internal_active = false
+parameters/HitHead/request = 0
 
 [node name="PlayerTag" type="Node3D" parent="CharacterMesh" unique_id=1092257260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -926,6 +999,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5687002, 0.0050998395)
 bone_name = "Head"
 bone_idx = 6
 
+[node name="LeftFistAttachment" type="BoneAttachment3D" parent="CharacterMesh/Armature/GeneralSkeleton" unique_id=863759781]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0.73890007, 1.4408001, -0.065400116)
+bone_name = "LeftHand"
+bone_idx = 10
+
+[node name="FistArea" type="Area3D" parent="CharacterMesh/Armature/GeneralSkeleton/LeftFistAttachment" unique_id=719812140]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterMesh/Armature/GeneralSkeleton/LeftFistAttachment/FistArea" unique_id=1376970297]
+shape = SubResource("SphereShape3D_fist")
+
+[node name="RightFistAttachment" type="BoneAttachment3D" parent="CharacterMesh/Armature/GeneralSkeleton" unique_id=2068548175]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -0.73889995, 1.4408, -0.06540011)
+bone_name = "RightHand"
+bone_idx = 34
+
+[node name="FistArea" type="Area3D" parent="CharacterMesh/Armature/GeneralSkeleton/RightFistAttachment" unique_id=1681221788]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterMesh/Armature/GeneralSkeleton/RightFistAttachment/FistArea" unique_id=1267713177]
+shape = SubResource("SphereShape3D_fist")
+
 [node name="GroundRay" type="RayCast3D" parent="." unique_id=1676086432]
 
 [node name="LocomotionStateMachine" type="Node" parent="." unique_id=1850464551 node_paths=PackedStringArray("player", "movement", "health", "stamina", "initial_state")]
@@ -968,6 +1069,24 @@ projection = 1
 size = 35.0
 script = ExtResource("2_xyy1t")
 
+[node name="RemoteHealthViewport" type="SubViewport" parent="." unique_id=2145150394]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(200, 20)
+render_target_update_mode = 4
+
+[node name="Bar" type="ProgressBar" parent="RemoteHealthViewport" unique_id=1892184807]
+offset_right = 200.0
+offset_bottom = 20.0
+show_percentage = false
+
+[node name="RemoteHealthBar" type="Sprite3D" parent="." unique_id=793237397 node_paths=PackedStringArray("health", "viewport", "progress_bar")]
+billboard = 1
+script = ExtResource("29_remote_health")
+health = NodePath("../Components/HealthComponent")
+viewport = NodePath("../RemoteHealthViewport")
+progress_bar = NodePath("../RemoteHealthViewport/Bar")
+
 [node name="Components" type="Node" parent="." unique_id=243575789]
 
 [node name="MouseCaptureComponent" type="Node" parent="Components" unique_id=575104283]
@@ -979,9 +1098,9 @@ script = ExtResource("23_health")
 [node name="StaminaComponent" type="Node" parent="Components" unique_id=685754454]
 script = ExtResource("24_stamina")
 
-[node name="EquipmentComponent" type="Node" parent="Components"]
+[node name="EquipmentComponent" type="Node" parent="Components" unique_id=634286147]
 script = ExtResource("27_equipment")
-slots = Array[Resource]([SubResource("WeaponDefinition_unarmed"), SubResource("WeaponDefinition_melee"), SubResource("WeaponDefinition_handgun"), SubResource("WeaponDefinition_submachine_gun"), SubResource("WeaponDefinition_assault_rifle"), SubResource("WeaponDefinition_shotgun"), SubResource("WeaponDefinition_special"), SubResource("WeaponDefinition_throwable")])
+slots = Array[ExtResource("26_weapon_definition")]([SubResource("WeaponDefinition_unarmed"), SubResource("WeaponDefinition_melee"), SubResource("WeaponDefinition_handgun"), SubResource("WeaponDefinition_submachine_gun"), SubResource("WeaponDefinition_assault_rifle"), SubResource("WeaponDefinition_shotgun"), SubResource("WeaponDefinition_special"), SubResource("WeaponDefinition_throwable")])
 
 [node name="MovementComponent" type="Node" parent="Components" unique_id=1614548072 node_paths=PackedStringArray("player", "collision_shape")]
 script = ExtResource("8_movement")
@@ -1010,15 +1129,28 @@ unique_name_in_owner = true
 stream = ExtResource("19_land_sound")
 max_distance = 25.0
 
-[node name="AnimationComponent" type="Node" parent="Components" unique_id=2040636904 node_paths=PackedStringArray("movement", "state_machine", "animation_tree")]
+[node name="PunchImpact" type="AudioStreamPlayer3D" parent="Components/SoundsComponent" unique_id=1827138336]
+unique_name_in_owner = true
+stream = ExtResource("31_punch_impact")
+max_distance = 25.0
+
+[node name="AnimationComponent" type="Node" parent="Components" unique_id=2040636904 node_paths=PackedStringArray("movement", "state_machine", "stamina", "animation_tree")]
 script = ExtResource("22_animation_component")
 movement = NodePath("../MovementComponent")
 state_machine = NodePath("../../LocomotionStateMachine")
+stamina = NodePath("../StaminaComponent")
 animation_tree = NodePath("../../CharacterMesh/AnimationTree")
+
+[node name="PunchComponent" type="Node" parent="Components" unique_id=1000367801 node_paths=PackedStringArray("animation", "health", "left_fist", "right_fist")]
+script = ExtResource("30_punch")
+animation = NodePath("../AnimationComponent")
+health = NodePath("../HealthComponent")
+left_fist = NodePath("../../CharacterMesh/Armature/GeneralSkeleton/LeftFistAttachment/FistArea")
+right_fist = NodePath("../../CharacterMesh/Armature/GeneralSkeleton/RightFistAttachment/FistArea")
 
 [node name="Visuals" type="Node" parent="." unique_id=1627009895]
 
-[node name="PlayerHUD" type="Control" parent="Visuals" unique_id=2137500691 node_paths=PackedStringArray("minimap_rect")]
+[node name="PlayerHUD" type="Control" parent="Visuals" unique_id=2137500691 node_paths=PackedStringArray("minimap_rect", "health", "stamina")]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
@@ -1026,10 +1158,29 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("2_0qwk2")
 minimap_rect = NodePath("MarginContainer/CircleClip/MinimapRect")
+health = NodePath("../../Components/HealthComponent")
+stamina = NodePath("../../Components/StaminaComponent")
 
-[node name="WeaponWheel" parent="Visuals/PlayerHUD" node_paths=PackedStringArray("equipment") instance=ExtResource("28_weapon_wheel")]
+[node name="DebugPanel" type="PanelContainer" parent="Visuals/PlayerHUD" unique_id=599050381]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 456.0
+offset_bottom = 340.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_debug")
+
+[node name="DebugText" type="Label" parent="Visuals/PlayerHUD/DebugPanel" unique_id=1788324422]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="WeaponWheel" parent="Visuals/PlayerHUD" unique_id=2075701405 node_paths=PackedStringArray("equipment") instance=ExtResource("28_weapon_wheel")]
 layout_mode = 1
 equipment = NodePath("../../../Components/EquipmentComponent")
 
@@ -1091,6 +1242,29 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
+[node name="PlayerAttributes" type="VBoxContainer" parent="Visuals/PlayerHUD/MarginContainer" unique_id=1532516632]
+custom_minimum_size = Vector2(200, 36)
+custom_maximum_size = Vector2(400, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="HealthBar" type="ProgressBar" parent="Visuals/PlayerHUD/MarginContainer/PlayerAttributes" unique_id=231146893]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_attribute_background")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health_fill")
+show_percentage = false
+
+[node name="StaminaBar" type="ProgressBar" parent="Visuals/PlayerHUD/MarginContainer/PlayerAttributes" unique_id=2001402315]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_attribute_background")
+theme_override_styles/fill = SubResource("StyleBoxFlat_stamina_fill")
+show_percentage = false
+
 [node name="CircleClip" type="TextureRect" parent="Visuals/PlayerHUD/MarginContainer" unique_id=2081928572]
 clip_children = 2
 custom_minimum_size = Vector2(128, 128)
@@ -1115,7 +1289,14 @@ mouse_filter = 2
 texture = SubResource("PlaceholderTexture2D_hbt8r")
 
 [node name="Crosshair" type="Control" parent="Visuals/PlayerHUD" unique_id=1300569483]
-anchors_preset = 0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Reticle" type="CenterContainer" parent="Visuals/PlayerHUD/Crosshair" unique_id=1875256894 node_paths=PackedStringArray("PLAYER_CONTROLLER")]
 layout_mode = 0

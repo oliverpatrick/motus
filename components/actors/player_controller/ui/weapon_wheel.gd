@@ -37,7 +37,7 @@ func _ready() -> void:
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_slot_labels.add_child(label)
 		_labels.append(label)
-	_call_deferred("_layout_labels")
+	call_deferred("_layout_labels")
 	_update_selection(equipment.selected_slot)
 
 

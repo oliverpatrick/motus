@@ -7,6 +7,7 @@
 [ext_resource type="Material" uid="uid://cjw4j7v4yxfej" path="res://assets/materials/prototype_light.tres" id="6_ni3gm"]
 [ext_resource type="PackedScene" uid="uid://b7jd2pv0qghya" path="res://scenes/assets/stairs.tscn" id="7_ogwie"]
 [ext_resource type="PackedScene" uid="uid://bx1ffpfuxs70d" path="res://scenes/assets/box.tscn" id="8_wt0sm"]
+[ext_resource type="Script" uid="uid://dcpcl6el05f4r" path="res://components/gameplay/health/damage_component.gd" id="9_damage"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2k8tu"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -22,6 +23,14 @@ glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d2f2b"]
 albedo_color = Color(0.44000003, 0.4766667, 0.55, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ydrpt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8jcqr"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ydrpt"]
+material = SubResource("StandardMaterial3D_8jcqr")
 
 [node name="TestLevel" type="Node3D" unique_id=449485325]
 
@@ -255,6 +264,20 @@ size = Vector3(3, 1.5, 1.5)
 [node name="BoxWide2" parent="World/Level" unique_id=84717820 instance=ExtResource("8_wt0sm")]
 transform = Transform3D(0.38118333, 0, 0.92449945, 0, 1, 0, -0.92449945, 0, 0.38118333, -10.904536, 1.0000043, -3.1533647)
 size = Vector3(3, 2, 2)
+
+[node name="FireHurtbox" type="Area3D" parent="World" unique_id=66282396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.43145, 0, 16.629986)
+
+[node name="DamageComponent" type="Node" parent="World/FireHurtbox" unique_id=202322275 node_paths=PackedStringArray("area")]
+script = ExtResource("9_damage")
+area = NodePath("..")
+
+[node name="FireCollision" type="CollisionShape3D" parent="World/FireHurtbox" unique_id=1758764737]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("BoxShape3D_ydrpt")
+
+[node name="FireMesh" type="MeshInstance3D" parent="World/FireHurtbox" unique_id=2104970970]
+mesh = SubResource("PlaneMesh_ydrpt")
 
 [node name="SceneCamera" type="Camera3D" parent="." unique_id=1354400480]
 transform = Transform3D(0.68850654, -0.2657742, 0.67477614, 7.0627095e-09, 0.93043035, 0.36646876, -0.7252302, -0.25231612, 0.64060736, 15.108054, 8.037891, 15.645867)

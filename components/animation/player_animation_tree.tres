@@ -1,0 +1,102 @@
+[gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://dry6j818wc1yl"]
+
+[ext_resource type="AnimationNodeStateMachine" uid="uid://h2jxgb0igfs4" path="res://components/animation/locomotion_animation_tree.tres" id="1_locomotion"]
+
+[sub_resource type="AnimationNodeOneShot" id="OneShot_hit_chest"]
+filter_enabled = true
+filters = ["%GeneralSkeleton:Chest", "%GeneralSkeleton:Head", "%GeneralSkeleton:LeftHand", "%GeneralSkeleton:LeftLowerArm", "%GeneralSkeleton:LeftShoulder", "%GeneralSkeleton:LeftUpperArm", "%GeneralSkeleton:Neck", "%GeneralSkeleton:RightHand", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightShoulder", "%GeneralSkeleton:RightUpperArm", "%GeneralSkeleton:UpperChest"]
+fadein_time = 0.04
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_hit_chest"]
+animation = &"Hit_Chest"
+
+[sub_resource type="AnimationNodeOneShot" id="OneShot_hit_head"]
+filter_enabled = true
+filters = ["%GeneralSkeleton:Chest", "%GeneralSkeleton:Head", "%GeneralSkeleton:LeftHand", "%GeneralSkeleton:LeftLowerArm", "%GeneralSkeleton:LeftShoulder", "%GeneralSkeleton:LeftUpperArm", "%GeneralSkeleton:Neck", "%GeneralSkeleton:RightHand", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightShoulder", "%GeneralSkeleton:RightUpperArm", "%GeneralSkeleton:UpperChest"]
+fadein_time = 0.04
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_hit_head"]
+animation = &"Hit_Head"
+
+[sub_resource type="AnimationNodeOneShot" id="OneShot_cross"]
+filter_enabled = true
+filters = ["%GeneralSkeleton:Chest", "%GeneralSkeleton:Head", "%GeneralSkeleton:LeftHand", "%GeneralSkeleton:LeftLowerArm", "%GeneralSkeleton:LeftShoulder", "%GeneralSkeleton:LeftUpperArm", "%GeneralSkeleton:Neck", "%GeneralSkeleton:RightHand", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightShoulder", "%GeneralSkeleton:RightUpperArm", "%GeneralSkeleton:UpperChest"]
+fadein_time = 0.08
+fadeout_time = 0.12
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_punch_cross"]
+animation = &"Punch_Cross"
+
+[sub_resource type="AnimationNodeTimeScale" id="TimeScale_punch_cross"]
+
+[sub_resource type="AnimationNodeOneShot" id="OneShot_jab"]
+filter_enabled = true
+filters = ["%GeneralSkeleton:Chest", "%GeneralSkeleton:Head", "%GeneralSkeleton:LeftHand", "%GeneralSkeleton:LeftLowerArm", "%GeneralSkeleton:LeftShoulder", "%GeneralSkeleton:LeftUpperArm", "%GeneralSkeleton:Neck", "%GeneralSkeleton:RightHand", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightShoulder", "%GeneralSkeleton:RightUpperArm", "%GeneralSkeleton:UpperChest"]
+fadein_time = 0.08
+fadeout_time = 0.12
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_punch_jab"]
+animation = &"Punch_Jab"
+
+[sub_resource type="AnimationNodeTimeScale" id="TimeScale_punch_jab"]
+
+[sub_resource type="AnimationNodeBlend2" id="Blend_idle_look"]
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_idle_look"]
+animation = &"Idle_LookAround"
+
+[sub_resource type="AnimationNodeBlend2" id="Blend_idle_tired"]
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_idle_tired"]
+animation = &"Idle_Tired"
+
+[sub_resource type="AnimationNodeOneShot" id="OneShot_drink"]
+autorestart = true
+autorestart_delay = 0.0
+filter_enabled = true
+filters = ["%GeneralSkeleton:Chest", "%GeneralSkeleton:Head", "%GeneralSkeleton:LeftHand", "%GeneralSkeleton:LeftLowerArm", "%GeneralSkeleton:LeftShoulder", "%GeneralSkeleton:LeftUpperArm", "%GeneralSkeleton:Neck", "%GeneralSkeleton:RightHand", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightShoulder", "%GeneralSkeleton:RightUpperArm", "%GeneralSkeleton:UpperChest"]
+fadein_time = 0.12
+fadeout_time = 0.12
+
+[sub_resource type="AnimationNodeAnimation" id="Animation_drink"]
+animation = &"Drink"
+
+[resource]
+graph_offset = Vector2(-500, -80)
+nodes/Locomotion/node = ExtResource("1_locomotion")
+nodes/Locomotion/position = Vector2(-420, 40)
+nodes/IdleLookAnimation/node = SubResource("Animation_idle_look")
+nodes/IdleLookAnimation/position = Vector2(-420, 400)
+nodes/IdleLook/node = SubResource("Blend_idle_look")
+nodes/IdleLook/position = Vector2(-260, 40)
+nodes/IdleTiredAnimation/node = SubResource("Animation_idle_tired")
+nodes/IdleTiredAnimation/position = Vector2(-260, 400)
+nodes/IdleTired/node = SubResource("Blend_idle_tired")
+nodes/IdleTired/position = Vector2(-100, 40)
+nodes/DrinkAnimation/node = SubResource("Animation_drink")
+nodes/DrinkAnimation/position = Vector2(-100, 400)
+nodes/Drink/node = SubResource("OneShot_drink")
+nodes/Drink/position = Vector2(60, 40)
+nodes/PunchJabAnimation/node = SubResource("Animation_punch_jab")
+nodes/PunchJabAnimation/position = Vector2(-420, 220)
+nodes/PunchJabSpeed/node = SubResource("TimeScale_punch_jab")
+nodes/PunchJabSpeed/position = Vector2(-280, 220)
+nodes/PunchJab/node = SubResource("OneShot_jab")
+nodes/PunchJab/position = Vector2(-140, 40)
+nodes/PunchCrossAnimation/node = SubResource("Animation_punch_cross")
+nodes/PunchCrossAnimation/position = Vector2(-120, 240)
+nodes/PunchCrossSpeed/node = SubResource("TimeScale_punch_cross")
+nodes/PunchCrossSpeed/position = Vector2(20, 240)
+nodes/PunchCross/node = SubResource("OneShot_cross")
+nodes/PunchCross/position = Vector2(160, 40)
+nodes/HitChestAnimation/node = SubResource("Animation_hit_chest")
+nodes/HitChestAnimation/position = Vector2(160, 260)
+nodes/HitChest/node = SubResource("OneShot_hit_chest")
+nodes/HitChest/position = Vector2(420, 40)
+nodes/HitHeadAnimation/node = SubResource("Animation_hit_head")
+nodes/HitHeadAnimation/position = Vector2(420, 260)
+nodes/HitHead/node = SubResource("OneShot_hit_head")
+nodes/HitHead/position = Vector2(680, 40)
+node_connections = [&"output", 0, &"HitHead", &"IdleLook", 0, &"Locomotion", &"IdleLook", 1, &"IdleLookAnimation", &"IdleTired", 0, &"IdleLook", &"IdleTired", 1, &"IdleTiredAnimation", &"Drink", 0, &"IdleTired", &"Drink", 1, &"DrinkAnimation", &"PunchJabSpeed", 0, &"PunchJabAnimation", &"PunchJab", 0, &"Drink", &"PunchJab", 1, &"PunchJabSpeed", &"PunchCrossSpeed", 0, &"PunchCrossAnimation", &"PunchCross", 0, &"PunchJab", &"PunchCross", 1, &"PunchCrossSpeed", &"HitChest", 0, &"PunchCross", &"HitChest", 1, &"HitChestAnimation", &"HitHead", 0, &"HitChest", &"HitHead", 1, &"HitHeadAnimation"]

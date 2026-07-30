@@ -16,12 +16,10 @@ func _ready() -> void:
 func open() -> void:
 	_sync_online()
 	show()
-	get_tree().paused = true
 	mouse_capture_component.release_mouse()
 	%Resume.grab_focus.call_deferred()
 
 func close() -> void:
-	get_tree().paused = false
 	hide()
 	mouse_capture_component.capture_mouse()
 	closed.emit()
@@ -50,9 +48,10 @@ func _sync_online() -> void:
 	%InviteFriends.visible = network.is_session_active and network.transport_name == "Steam"
 
 func _leave_session() -> void:
-	_network().leave_session()
-	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+	if _network().is_session_active:
+		_network().leave_session()
+	else:
+		get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _network() -> Node:
 	return get_node("/root/NetworkManager")

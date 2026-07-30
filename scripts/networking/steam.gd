@@ -24,7 +24,7 @@ func _ready() -> void:
 	var result: Dictionary = Steam.steamInitEx(APP_ID, true)
 	initialized = result.get("status", -1) == Steam.STEAM_API_INIT_RESULT_OK
 	if not initialized:
-		push_warning("Steam initialization failed: %s" % result.get("verbal", result))
+		print_debug("Steam initialization failed: %s" % result.get("verbal", result))
 		return
 	Steam.lobby_created.connect(_on_lobby_created)
 	Steam.lobby_joined.connect(_on_lobby_joined)

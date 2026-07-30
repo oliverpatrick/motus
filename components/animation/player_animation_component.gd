@@ -1,6 +1,8 @@
 class_name PlayerAnimationComponent
 extends Node
 
+signal punch_started(index: int)
+
 const TREE_STATES := {
 	&"Idle": &"Idle",
 	&"Walk": &"Locomotion",
@@ -13,16 +15,20 @@ const AIR_STATES := [&"Jump", &"Fall"]
 
 @export var movement: MovementComponent
 @export var state_machine: LocomotionStateMachine
+@export var stamina: StaminaComponent
 @export var animation_tree: AnimationTree
+@export_range(0.0, 120.0, 0.5) var idle_look_delay := 10.0
 
-@onready var playback: AnimationNodeStateMachinePlayback = animation_tree["parameters/playback"]
+@onready var playback: AnimationNodeStateMachinePlayback = animation_tree["parameters/Locomotion/playback"]
 
 var _tree_state := &""
 var _previous_locomotion_state := &""
 var _pending_ground_state := &"Idle"
 var _landing := false
 var is_punching := false
+var is_drinking := false
 var _next_punch := 0
+var _idle_elapsed := 0.0
 
 
 func _ready() -> void:
@@ -31,10 +37,11 @@ func _ready() -> void:
 	_travel(TREE_STATES.get(_previous_locomotion_state, &"Idle"))
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	var blend := Vector2(movement.animation_direction.x, -movement.animation_direction.y)
-	animation_tree["parameters/Locomotion/BlendSpace/blend_position"] = blend
-	animation_tree["parameters/Crouch/blend_position"] = blend
+	animation_tree["parameters/Locomotion/Locomotion/BlendSpace/blend_position"] = blend
+	animation_tree["parameters/Locomotion/Crouch/blend_position"] = blend
+	_update_idle_animations(delta)
 	_update_tree_state()
 
 
@@ -43,25 +50,57 @@ func request_punch() -> void:
 	_next_punch = 1 - _next_punch
 
 
+func request_drinking(value: bool) -> void:
+	set_drinking.rpc(value)
+
+
+@rpc("authority", "call_local", "reliable")
+func set_drinking(value: bool) -> void:
+	if is_drinking == value:
+		return
+	is_drinking = value
+	animation_tree["parameters/Drink/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE if value else AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT
+
+
 @rpc("authority", "call_local", "reliable")
 func play_punch(index: int) -> void:
-	if index < 0 or index > 1:
+	if index < 0 or index > 1 or state_machine.current_state_name in [&"Sprint", &"Death"]:
+		return
+	var animation_name := &"Punch_Jab" if index == 0 else &"Punch_Cross"
+	if not animation_tree.has_animation(animation_name):
 		return
 	is_punching = true
-	_travel(&"PunchJab" if index == 0 else &"PunchCross")
+	punch_started.emit(index)
+	animation_tree["parameters/%s/request" % ("PunchJab" if index == 0 else "PunchCross")] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 
 
-func _update_tree_state() -> void:
+@rpc("authority", "call_local", "reliable")
+func play_hit(animation_name: StringName) -> void:
+	if animation_name not in [&"Hit_Chest", &"Hit_Head"] or state_machine.current_state_name == &"Death":
+		return
+	animation_tree["parameters/%s/request" % ("HitHead" if animation_name == &"Hit_Head" else "HitChest")] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
+
+
+func _update_idle_animations(delta: float) -> void:
+	var idle := state_machine.current_state_name == &"Idle"
+	var tired := idle and stamina.is_exhausted()
+	if not idle or tired:
+		_idle_elapsed = 0.0
+	else:
+		_idle_elapsed += delta
+	animation_tree["parameters/IdleLook/blend_amount"] = 1.0 if idle and not tired and _idle_elapsed >= idle_look_delay else 0.0
+	animation_tree["parameters/IdleTired/blend_amount"] = 1.0 if tired else 0.0
+
+
+func _update_tree_state(force := false) -> void:
 	var locomotion_state := state_machine.current_state_name
-	animation_tree["parameters/Locomotion/TimeScale/scale"] = 0.65 if locomotion_state == &"Walk" else 1.0
-	if locomotion_state == _previous_locomotion_state:
+	animation_tree["parameters/Locomotion/Locomotion/TimeScale/scale"] = 0.65 if locomotion_state == &"Walk" else 1.0
+	if not force and locomotion_state == _previous_locomotion_state:
 		return
 	if locomotion_state == &"Death":
 		is_punching = false
 		_landing = false
 		_travel(&"Death")
-	elif is_punching:
-		return
 	elif locomotion_state == &"Jump":
 		_landing = false
 		_travel(&"JumpStart")
@@ -98,9 +137,6 @@ func _travel(target: StringName) -> void:
 func _on_animation_finished(animation_name: StringName) -> void:
 	if animation_name in [&"Punch_Jab", &"Punch_Cross"]:
 		is_punching = false
-		if state_machine.current_state_name != &"Death":
-			_previous_locomotion_state = &""
-			_update_tree_state()
 	elif animation_name == &"Jump_Start" and state_machine.current_state_name == &"Jump":
 		_travel(&"Jump")
 	elif animation_name == &"Jump_Land" and _landing:
