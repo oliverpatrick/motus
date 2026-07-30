@@ -5,9 +5,7 @@
 [ext_resource type="Script" uid="uid://djovk1axp2xxx" path="res://components/actors/player_controller/camera/camera_controller.gd" id="2_ow3rq"]
 [ext_resource type="Script" uid="uid://b3t8vgwat7up1" path="res://components/actors/player_controller/reticle.gd" id="2_s2hdb"]
 [ext_resource type="Script" uid="uid://brg3qcv2hrlyl" path="res://components/actors/player_controller/ui/minimap_camera.gd" id="2_xyy1t"]
-[ext_resource type="Script" uid="uid://ckdy5r6vc4320" path="res://components/actors/player_controller/input/input_component.gd" id="5_ymree"]
 [ext_resource type="PackedScene" uid="uid://d4ashrnmnxm5o" path="res://scenes/ui/pause_menu.tscn" id="6_pause"]
-[ext_resource type="Script" uid="uid://ds17bldqeneb5" path="res://components/gameplay/movement/movement_component.gd" id="8_movement"]
 [ext_resource type="Script" uid="uid://dbvbm3eht42iq" path="res://components/actors/player_controller/state_machine/locomotion_state_machine.gd" id="9_machine"]
 [ext_resource type="Script" uid="uid://ci5rropbpnsfp" path="res://components/actors/player_controller/state_machine/states/idle_state.gd" id="10_idle"]
 [ext_resource type="Script" uid="uid://c0f5mcqapt8bf" path="res://components/actors/player_controller/state_machine/states/walk_state.gd" id="11_walk"]
@@ -17,23 +15,21 @@
 [ext_resource type="Script" uid="uid://dxtdmg3x6yljr" path="res://components/actors/player_controller/state_machine/states/jump_state.gd" id="15_jump"]
 [ext_resource type="Script" uid="uid://ifom8dlrxm25" path="res://components/actors/player_controller/state_machine/states/fall_state.gd" id="16_fall"]
 [ext_resource type="PackedScene" uid="uid://dgebyhbbkrgrr" path="res://components/mouse_capture/mouse_capture_component.tscn" id="17_q3dq7"]
-[ext_resource type="Script" uid="uid://3e36vt4fvud4" path="res://components/audio/player_sounds_component.gd" id="17_sounds"]
-[ext_resource type="AudioStream" uid="uid://lwoteousobcc" path="res://sound/kenney_impact-sounds/Audio/footstep_concrete_001.ogg" id="18_ch2hi"]
-[ext_resource type="AudioStream" uid="uid://cf8n7cvma40m0" path="res://sound/gamemaster_audio/voice_male_b_effort_jump_02.wav" id="18_jump_sound"]
 [ext_resource type="PackedScene" uid="uid://dh6ohpf75uqsv" path="res://components/gameplay/health/health_component.tscn" id="18_qh12p"]
 [ext_resource type="PackedScene" uid="uid://pgmw2v071xqo" path="res://components/gameplay/stamina/stamina_component.tscn" id="19_hmpnt"]
-[ext_resource type="AudioStream" uid="uid://deeoy0wphad4v" path="res://sound/kenney_impact-sounds/Audio/impactSoft_medium_000.ogg" id="19_land_sound"]
 [ext_resource type="AnimationLibrary" uid="uid://gsgqry87hhkw" path="res://components/animation/locomotion_animation_library.tres" id="20_animation_library"]
+[ext_resource type="PackedScene" uid="uid://k2bdobcyt1jm" path="res://components/gameplay/equipment/equipment_component.tscn" id="20_j0rty"]
 [ext_resource type="AnimationNodeBlendTree" uid="uid://dry6j818wc1yl" path="res://components/animation/player_animation_tree.tres" id="21_animation_tree"]
-[ext_resource type="Script" uid="uid://cgaeerrot1feq" path="res://components/animation/player_animation_component.gd" id="22_animation_component"]
+[ext_resource type="PackedScene" uid="uid://dw2rmgb5x2x33" path="res://components/gameplay/movement/movement_component.tscn" id="22_evf8b"]
+[ext_resource type="PackedScene" uid="uid://bonlavydgsbiu" path="res://components/actors/player_controller/input/input_component.tscn" id="23_cfspy"]
+[ext_resource type="PackedScene" uid="uid://bc6fpggoaitk5" path="res://components/gameplay/sounds/sounds_component.tscn" id="24_xejbn"]
 [ext_resource type="Script" uid="uid://b0b3jn7pdtuvf" path="res://components/actors/player_controller/state_machine/states/death_state.gd" id="25_death"]
+[ext_resource type="PackedScene" uid="uid://vfx0c7a8avyc" path="res://components/gameplay/animations/animation_component.tscn" id="25_q3dq7"]
+[ext_resource type="PackedScene" uid="uid://bsvvb3mava8p0" path="res://components/gameplay/melee/melee_component.tscn" id="26_qh12p"]
 [ext_resource type="Script" uid="uid://bwtssjojmqk2j" path="res://components/gameplay/equipment/weapon_definition.gd" id="26_weapon_definition"]
-[ext_resource type="Script" uid="uid://leqn1q0obhog" path="res://components/gameplay/equipment/equipment_component.gd" id="27_equipment"]
 [ext_resource type="Script" uid="uid://usdvefw7kty0" path="res://components/gameplay/hitbox/hitbox_component.gd" id="27_evf8b"]
 [ext_resource type="PackedScene" path="res://components/actors/player_controller/ui/weapon_wheel.tscn" id="28_weapon_wheel"]
 [ext_resource type="Script" uid="uid://dc5qm7voe6uli" path="res://components/gameplay/health/remote_health_bar.gd" id="29_remote_health"]
-[ext_resource type="Script" uid="uid://cxhf4wqjxi1dk" path="res://components/gameplay/punch/punch_component.gd" id="30_punch"]
-[ext_resource type="AudioStream" uid="uid://xde1yftakdr8" path="res://sound/kenney_impact-sounds/Audio/impactPlate_light_001.ogg" id="31_punch_impact"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8jcqr"]
 radius = 0.14
@@ -308,48 +304,48 @@ albedo_color = Color(0.013799987, 0.28151995, 0.46, 1)
 [sub_resource type="SphereShape3D" id="SphereShape3D_fist"]
 radius = 0.2
 
-[sub_resource type="Resource" id="WeaponDefinition_unarmed"]
+[sub_resource type="Resource" id="Resource_hmpnt"]
 resource_local_to_scene = true
 script = ExtResource("26_weapon_definition")
 display_name = "Unarmed"
 
-[sub_resource type="Resource" id="WeaponDefinition_melee"]
+[sub_resource type="Resource" id="Resource_thukl"]
 resource_local_to_scene = true
 script = ExtResource("26_weapon_definition")
 category = 1
 display_name = "Melee"
 
-[sub_resource type="Resource" id="WeaponDefinition_handgun"]
+[sub_resource type="Resource" id="Resource_k6bem"]
 resource_local_to_scene = true
 script = ExtResource("26_weapon_definition")
 category = 2
 display_name = "Handgun"
 
-[sub_resource type="Resource" id="WeaponDefinition_submachine_gun"]
+[sub_resource type="Resource" id="Resource_6da1b"]
 resource_local_to_scene = true
 script = ExtResource("26_weapon_definition")
 category = 3
 display_name = "Submachine Gun"
 
-[sub_resource type="Resource" id="WeaponDefinition_assault_rifle"]
+[sub_resource type="Resource" id="Resource_i32lf"]
 resource_local_to_scene = true
 script = ExtResource("26_weapon_definition")
 category = 4
 display_name = "Assault Rifle"
 
-[sub_resource type="Resource" id="WeaponDefinition_shotgun"]
+[sub_resource type="Resource" id="Resource_oh56n"]
 resource_local_to_scene = true
 script = ExtResource("26_weapon_definition")
 category = 5
 display_name = "Shotgun"
 
-[sub_resource type="Resource" id="WeaponDefinition_special"]
+[sub_resource type="Resource" id="Resource_yei7c"]
 resource_local_to_scene = true
 script = ExtResource("26_weapon_definition")
 category = 6
 display_name = "Special"
 
-[sub_resource type="Resource" id="WeaponDefinition_throwable"]
+[sub_resource type="Resource" id="Resource_o07xo"]
 resource_local_to_scene = true
 script = ExtResource("26_weapon_definition")
 category = 7
@@ -430,7 +426,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("27_evf8b")
-health = NodePath("")
+health = NodePath("../Components/HealthComponent")
 animation = NodePath("../Components/AnimationComponent")
 sounds = NodePath("../Components/SoundsComponent")
 reaction_animation = "Hit_Head"
@@ -444,7 +440,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.00
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("27_evf8b")
-health = NodePath("")
+health = NodePath("../Components/HealthComponent")
 animation = NodePath("../Components/AnimationComponent")
 sounds = NodePath("../Components/SoundsComponent")
 
@@ -1095,53 +1091,28 @@ progress_bar = NodePath("../RemoteHealthViewport/Bar")
 
 [node name="StaminaComponent" parent="Components" unique_id=488027373 instance=ExtResource("19_hmpnt")]
 
-[node name="EquipmentComponent" type="Node" parent="Components" unique_id=634286147]
-script = ExtResource("27_equipment")
-slots = Array[ExtResource("26_weapon_definition")]([SubResource("WeaponDefinition_unarmed"), SubResource("WeaponDefinition_melee"), SubResource("WeaponDefinition_handgun"), SubResource("WeaponDefinition_submachine_gun"), SubResource("WeaponDefinition_assault_rifle"), SubResource("WeaponDefinition_shotgun"), SubResource("WeaponDefinition_special"), SubResource("WeaponDefinition_throwable")])
+[node name="EquipmentComponent" parent="Components" unique_id=1836713165 instance=ExtResource("20_j0rty")]
+slots = Array[ExtResource("26_weapon_definition")]([SubResource("Resource_hmpnt"), SubResource("Resource_thukl"), SubResource("Resource_k6bem"), SubResource("Resource_6da1b"), SubResource("Resource_i32lf"), SubResource("Resource_oh56n"), SubResource("Resource_yei7c"), SubResource("Resource_o07xo")])
 
-[node name="MovementComponent" type="Node" parent="Components" unique_id=1614548072 node_paths=PackedStringArray("player", "collision_shape")]
-script = ExtResource("8_movement")
+[node name="MovementComponent" parent="Components" unique_id=175353470 node_paths=PackedStringArray("player", "collision_shape") instance=ExtResource("22_evf8b")]
 player = NodePath("../..")
 collision_shape = NodePath("../../CollisionShape3D")
 
-[node name="InputComponent" type="Node" parent="Components" unique_id=1744373215]
-script = ExtResource("5_ymree")
+[node name="InputComponent" parent="Components" unique_id=1227329498 instance=ExtResource("23_cfspy")]
 
-[node name="SoundsComponent" type="Node" parent="Components" unique_id=1669397797 node_paths=PackedStringArray("player", "state_machine")]
-script = ExtResource("17_sounds")
+[node name="SoundsComponent" parent="Components" unique_id=2057210663 node_paths=PackedStringArray("player", "state_machine") instance=ExtResource("24_xejbn")]
 player = NodePath("../..")
 state_machine = NodePath("../../LocomotionStateMachine")
 
-[node name="Footsteps" type="AudioStreamPlayer" parent="Components/SoundsComponent" unique_id=1947493588]
-unique_name_in_owner = true
-stream = ExtResource("18_ch2hi")
-
-[node name="Jump" type="AudioStreamPlayer3D" parent="Components/SoundsComponent" unique_id=1414825418]
-unique_name_in_owner = true
-stream = ExtResource("18_jump_sound")
-max_distance = 25.0
-
-[node name="Landing" type="AudioStreamPlayer3D" parent="Components/SoundsComponent" unique_id=307061121]
-unique_name_in_owner = true
-stream = ExtResource("19_land_sound")
-max_distance = 25.0
-
-[node name="PunchImpact" type="AudioStreamPlayer3D" parent="Components/SoundsComponent" unique_id=1827138336]
-unique_name_in_owner = true
-stream = ExtResource("31_punch_impact")
-max_distance = 25.0
-
-[node name="AnimationComponent" type="Node" parent="Components" unique_id=2040636904 node_paths=PackedStringArray("movement", "state_machine", "stamina", "animation_tree")]
-script = ExtResource("22_animation_component")
+[node name="AnimationComponent" parent="Components" unique_id=1935292873 node_paths=PackedStringArray("movement", "state_machine", "stamina", "animation_tree") instance=ExtResource("25_q3dq7")]
 movement = NodePath("../MovementComponent")
 state_machine = NodePath("../../LocomotionStateMachine")
-stamina = NodePath("")
+stamina = NodePath("../StaminaComponent")
 animation_tree = NodePath("../../CharacterMesh/AnimationTree")
 
-[node name="PunchComponent" type="Node" parent="Components" unique_id=1000367801 node_paths=PackedStringArray("animation", "health", "left_fist", "right_fist")]
-script = ExtResource("30_punch")
+[node name="PunchComponent" parent="Components" unique_id=1813354014 node_paths=PackedStringArray("animation", "health", "left_fist", "right_fist") instance=ExtResource("26_qh12p")]
 animation = NodePath("../AnimationComponent")
-health = NodePath("")
+health = NodePath("../HealthComponent")
 left_fist = NodePath("../../CharacterMesh/Armature/GeneralSkeleton/LeftFistAttachment/FistArea")
 right_fist = NodePath("../../CharacterMesh/Armature/GeneralSkeleton/RightFistAttachment/FistArea")
 
@@ -1183,7 +1154,7 @@ equipment = NodePath("../../../Components/EquipmentComponent")
 
 [node name="PauseMenu" parent="Visuals/PlayerHUD" unique_id=1246452356 node_paths=PackedStringArray("mouse_capture_component") instance=ExtResource("6_pause")]
 layout_mode = 1
-mouse_capture_component = NodePath("")
+mouse_capture_component = NodePath("../../../Components/MouseCaptureComponent")
 
 [node name="Erased" type="Label" parent="Visuals/PlayerHUD" unique_id=352077459]
 unique_name_in_owner = true
